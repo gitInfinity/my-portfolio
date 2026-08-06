@@ -190,6 +190,12 @@ async function showProjects(projects) {
             ? `<span class="tech-tag">${project.language}</span>`
             : '';
 
+        // Special handling for MedlinePlus-Chatbot to add video demo button
+        const isMedlinePlusChatbot = project.name === "MedlinePlus-Chatbot";
+        const medlineVideoBtn = isMedlinePlusChatbot
+            ? `<button class="btn project-view-btn" data-video="assets/videos/2026-07-28 21-29-46.mkv" data-project="${project.name}"><i class="fas fa-play-circle"></i> Watch Demo</button>`
+            : '';
+
         projectHTML += `
         <div class="box tilt">
           <div class="content">
@@ -203,6 +209,7 @@ async function showProjects(projects) {
                 ${langTag}
               </div>
               <div class="btns">
+                ${medlineVideoBtn}
                 ${project.homepage ? `<button class="btn project-view-btn" data-video="assets/videos/hospital-demo.mp4" data-project="${project.name}"><i class="fas fa-play-circle"></i> View</button>` : ''}
                 <a href="${project.html_url}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
               </div>
@@ -234,8 +241,24 @@ fetchData("projects").then(data => {
     const closeBtn = document.getElementById('project-modal-close');
 
     function openModal(videoSrc, projectName) {
-        const source = videoEl.querySelector('source');
-        source.src = videoSrc || '';
+        const sources = videoEl.querySelectorAll('source');
+        // Clear all sources first
+        sources.forEach(source => {
+            source.src = '';
+        });
+        
+        // Determine MIME type based on file extension
+        const isMkv = videoSrc.toLowerCase().endsWith('.mkv');
+        const isMp4 = videoSrc.toLowerCase().endsWith('.mp4');
+        
+        // Set the appropriate source
+        sources.forEach(source => {
+            const type = source.getAttribute('type');
+            if ((isMkv && type === 'video/x-matroska') || (isMp4 && type === 'video/mp4')) {
+                source.src = videoSrc || '';
+            }
+        });
+        
         videoEl.load();
         titleEl.textContent = projectName ? (projectName + ' — Demo') : 'Project Demo';
         overlay.classList.add('active');
@@ -245,8 +268,10 @@ fetchData("projects").then(data => {
     function closeModal() {
         overlay.classList.remove('active');
         videoEl.pause();
-        const source = videoEl.querySelector('source');
-        source.src = '';
+        const sources = videoEl.querySelectorAll('source');
+        sources.forEach(source => {
+            source.src = '';
+        });
         videoEl.load();
         document.body.style.overflow = '';
     }
