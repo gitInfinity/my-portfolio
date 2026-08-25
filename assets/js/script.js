@@ -140,6 +140,7 @@ async function getPriorityList() {
         if (json && Array.isArray(json.priority)) return json.priority;
     } catch (err) {
         // Fallback priority list – ensure the two desired projects are always first.
+        // The repository name for the Medline demo is "MedlineAI" (case‑insensitive).
         return ["FileChat", "MedlineAI"];
     }
 }
@@ -193,10 +194,12 @@ async function showProjects(projects) {
             ? `<span class="tech-tag">${project.language}</span>`
             : '';
 
-        // Special handling for MedlinePlus-Chatbot to add video demo button
-        const isMedlinePlusChatbot = project.name === "MedlinePlus-Chatbot";
-        const medlineVideoBtn = isMedlinePlusChatbot
-            ? `<button class="btn project-view-btn" data-video="assets/videos/2026-07-28 21-29-46.mkv" data-project="${project.name}"><i class="fas fa-play-circle"></i> Watch Demo</button>`
+        // Special handling for MedlineAI project to add video demo button
+        // The repository name returned from GitHub is "MedlineAI" (case‑insensitive).
+        const isMedlineAI = project.name && project.name.toLowerCase() === "medlineai".toLowerCase();
+        // Encode the space in the video filename for URL safety.
+                        const medlineVideoBtn = isMedlineAI
+                                ? `<button class="btn project-view-btn" data-video="assets/videos/2026-07-28%2021-29-46.mkv" data-project="${project.name}"><i class="fas fa-play-circle"></i> Watch Demo</button>`
             : '';
 
         projectHTML += `
