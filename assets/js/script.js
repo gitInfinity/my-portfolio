@@ -129,15 +129,18 @@ function showSkills(skills) {
 }
 
 async function getPriorityList() {
+    // Fetch the priority list from the local projects.json file.
+    // Use a relative URL so it works both locally (file://) and when hosted on GitHub Pages.
     try {
-        const res = await fetch('/projects.json');
+        const res = await fetch('projects.json');
         if (!res.ok) throw new Error('No projects.json');
         const json = await res.json();
+        // The file can be either a plain array of names or an object with a `priority` field.
         if (Array.isArray(json)) return json;
         if (json && Array.isArray(json.priority)) return json.priority;
     } catch (err) {
-        // fallback priority list
-        return ["Nexus", "MedlinePlus-Chatbot"];
+        // Fallback priority list – ensure the two desired projects are always first.
+        return ["FileChat", "MedlineAI"];
     }
 }
 
