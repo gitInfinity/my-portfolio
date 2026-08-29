@@ -1000,6 +1000,177 @@ header .navbar ul li a:hover {
   }
 }
 
+/* ── Project Detail Panel (Phase 6) ──────────────────────────────────────────
+   DOM-accessible equivalent of clicking a 3D project node.
+   Slides in from the right, overlaid on the Three.js canvas.
+   Architecture list mirrors the 3D node connection diagram.
+   ─────────────────────────────────────────────────────────────────────────── */
+.project-detail-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, 100vw);
+  height: 100vh;
+  background: #0f0f1a;
+  border-left: 1px solid rgba(0, 255, 0, 0.2);
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.project-detail-panel.active {
+  transform: translateX(0);
+}
+
+.project-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(0, 255, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.detail-title {
+  font-size: var(--font-size-h3);
+  color: var(--color-neutral);
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.detail-lang {
+  font-size: var(--font-size-caption);
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+}
+
+.detail-close {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.detail-close:hover {
+  color: var(--color-tertiary);
+}
+
+.project-detail-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.detail-description {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.detail-architecture {
+  background: rgba(0, 255, 0, 0.04);
+  border: 1px solid rgba(0, 255, 0, 0.12);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+}
+
+.detail-section-title {
+  font-size: var(--font-size-small);
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-sm);
+}
+
+.detail-arch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.detail-arch-list li {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  position: relative;
+  line-height: 1.5;
+}
+
+.detail-arch-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-secondary);
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.detail-block {}
+
+.detail-block .detail-section-title {
+  margin-bottom: var(--space-xs);
+}
+
+.detail-block p {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.detail-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.detail-tech-tags .tech-tag {
+  font-size: var(--font-size-caption);
+}
+
+.detail-actions {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+}
+
+.detail-actions .btn {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .detail-row {
+    grid-template-columns: 1fr;
+  }
+  .project-detail-body {
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+  }
+}
+
 /* ================================================
    EXPERIENCE SECTION
    ================================================ */
@@ -1458,29 +1629,129 @@ form .button-area {
 }
 
 /* ================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS — Phase 7
+   Per 09-layout.md §5-§8
    ================================================ */
+
+/* Tablet: 768px–1199px */
 @media (max-width: 1199px) {
+  :root {
+    --font-size-h1: 3.2rem;
+  }
+
   .home .content h1 {
-    font-size: 3rem;
+    font-size: var(--font-size-h1);
+    line-height: 1.1;
   }
 
   section {
     padding: var(--space-4xl) var(--space-xl);
   }
+
+  /* Reduce HUD density on tablet */
+  #hud-top,
+  #hud-bottom {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Stack grid layouts */
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+  }
 }
 
-@media (max-width: 768px) {
+/* Mobile: <768px */
+@media (max-width: 767px) {
+  :root {
+    --font-size-h1: 2.4rem;
+  }
+
+  /* Canvas fills viewport — HUD overlays must not push layout */
+  #scene-canvas {
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
   .home .content h1 {
-    font-size: 2.5rem;
+    font-size: var(--font-size-h1);
+    line-height: 1.15;
   }
 
   section {
-    padding: var(--space-xl) var(--space-sm);
+    padding: var(--space-2xl) var(--space-sm);
   }
 
-  .about .row {
-    padding: var(--space-sm);
+  /* Compact HUD on mobile */
+  #hud-top,
+  #hud-bottom {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.75rem;
+  }
+
+  /* Full-screen mobile nav overlay */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(5, 5, 20, 0.95);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: 998;
+  }
+
+  .nav-links.nav-active {
+    transform: translateX(0);
+  }
+
+  /* Project detail panel: full screen on mobile */
+  #project-detail-panel {
+    width: 100vw;
+    height: 100vh;
+    right: 0;
+    top: 0;
+    transform: none;
+    border-radius: 0;
+  }
+
+  /* Skills/projects grid: single column on mobile */
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  /* Timeline: reduce horizontal padding */
+  .timeline .container {
+    padding: 0 var(--space-sm);
+  }
+
+  /* Contact form: full width */
+  .contact form {
+    padding: var(--space-md);
+  }
+}
+
+/* Desktop: ≥1200px — fine-tune for large screens */
+@media (min-width: 1200px) {
+  :root {
+    --font-size-h1: 4rem;
+  }
+
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
   }
 }
 
