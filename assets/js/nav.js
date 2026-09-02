@@ -11,13 +11,8 @@ function initNav() {
   const navigation = document.getElementById('primary-navigation');
   const links = [...document.querySelectorAll('.navbar a[href^="#"]')];
   const sections = [...document.querySelectorAll('main section[id]')];
-  const hud = document.getElementById('hud-section');
   const scrollTop = document.getElementById('scroll-top');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const sectionNames = {
-    home: 'ARRIVAL', about: 'IDENTITY', skills: 'CAPABILITIES', education: 'FOUNDATION',
-    work: 'PROJECT DISCOVERY', experience: 'EXPERIENCE', contact: 'OPEN CHANNEL',
-  };
 
   function menuIsOpen() { return menu?.getAttribute('aria-expanded') === 'true'; }
   function closeMenu({ restoreFocus = false } = {}) {
@@ -53,7 +48,6 @@ function initNav() {
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    if (hud && sectionNames[id]) hud.textContent = `// ${sectionNames[id]}`;
   }
 
   links.forEach((link) => link.addEventListener('click', (event) => {

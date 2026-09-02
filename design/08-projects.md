@@ -81,7 +81,7 @@ Nodes should visually belong to the environment.
 They may use:
 
 - dark geometry
-- subtle green signal lighting
+- subtle neutral signal lighting
 - restrained emissive materials
 - small particles
 - thin orbital paths
@@ -202,6 +202,14 @@ Demo (if available)
 ```
 
 Prioritize the most meaningful information.
+
+The displayed collection should remain curated and data-driven:
+
+```text
+PREMIUM / END-TO-END
+```
+
+Only complete premium projects explicitly listed in `projects.json` appear in the portfolio. The collection is labelled once at the group level; individual cards do not repeat the category.
 
 ---
 

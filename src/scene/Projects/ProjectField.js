@@ -221,32 +221,8 @@ export class ProjectField extends THREE.Group {
         stars: github?.stargazers_count ?? null,
         detail: verifiedDetail,
       });
-      githubByName.delete(name.toLowerCase());
     });
 
-    githubProjects.forEach((project) => {
-      if (!githubByName.has(project.name.toLowerCase())) return;
-      merged.push({
-        name: project.name,
-        repo: project.html_url,
-        description: project.description || 'Description not published.',
-        language: project.language || null,
-        stars: project.stargazers_count,
-        detail: {
-          name: project.name,
-          description: project.description || 'Description not published.',
-          language: project.language || null,
-          problem: null,
-          solution: null,
-          architecture: [],
-          technologies: project.language ? [project.language] : [],
-          results: null,
-          repo: project.html_url,
-          demo: project.homepage || null,
-        },
-      });
-      githubByName.delete(project.name.toLowerCase());
-    });
     return merged;
   }
 

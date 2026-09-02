@@ -1,4 +1,7 @@
-[
-  "FileChat",
-  "MedlineAI"
-]
+{
+  "premium": [
+    "MedlineAI",
+    "FileChat",
+    "VoiceAI-Patient-Registration"
+  ]
+}

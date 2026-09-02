@@ -16,8 +16,8 @@
         "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/chroma.webp"
     },
     {
-        "name": "CrewAI",
-        "icon": "https://images.seeklogo.com/logo-png/61/2/crew-ai-logo-png_seeklogo-619843.png"
+        "name": "LangSmith",
+        "icon": "https://mintlify.s3.us-west-1.amazonaws.com/langchain-5e9cc07a/images/brand/observability-icon-dark.png"
     },
     {
         "name": "Git",

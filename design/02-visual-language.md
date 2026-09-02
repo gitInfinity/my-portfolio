@@ -19,7 +19,6 @@ The portfolio uses a monochromatic computational aesthetic:
 - dark graphite
 - white
 - gray
-- controlled neon green
 
 The visual language should feel like a sophisticated scientific computing interface rather than a conventional developer portfolio.
 
@@ -50,7 +49,7 @@ It should NOT feel:
 ## Primary
 
 ```text
-#0A0A0A
+#090909
 ```
 
 Use for:
@@ -81,65 +80,34 @@ Use for:
 - inactive controls
 - structural UI elements
 
-Secondary should remain visually subordinate to white and green.
+Secondary should remain visually subordinate to white.
 
 ---
 
-## Tertiary / Signal Green
+## Subtle Surface
 
 ```text
-#00FF00
+#111111
 ```
 
-This is the primary accent.
+Use for restrained interactive surfaces and information that genuinely requires containment.
 
-Use it intentionally for:
-
-- active navigation
-- primary CTA
-- important labels
-- selected states
-- interactive indicators
-- code-style annotations
-- important system status
-- visual focal points
-
-Green should communicate **meaning**.
-
-Do not use green indiscriminately for:
-
-- every border
-- every icon
-- every piece of text
-- every glow
-- every particle
-- every animation
-
-If everything is green, nothing is highlighted.
-
----
-
-## Code Green
+Surface hover may increase slightly to:
 
 ```text
-#00CC00
+#171717
 ```
 
-Use for:
+The DOM interface has no global accent color. Interactive emphasis comes from white inversion, border contrast, opacity, weight, and small directional movement. Thermal orange, amber, and yellow belong to physically motivated WebGL phenomena rather than general UI styling.
 
-- code comments
-- metadata
-- technical labels
-- secondary system annotations
-
-It should be visually quieter than the primary signal green.
+Content-bearing media may retain source color where it improves recognition. This exception applies to the portrait and technology logos, not to interface text, controls, borders, or state styling.
 
 ---
 
 ## Neutral White
 
 ```text
-#FFFFFF
+#F5F5F5
 ```
 
 Use for:
@@ -156,7 +124,7 @@ Avoid pure white for large secondary blocks of text.
 ## Secondary Text
 
 ```text
-#888888
+#858585
 ```
 
 Use for:
@@ -178,8 +146,6 @@ Visual priority should generally follow:
 ```text
 WHITE
   ↓
-GREEN
-  ↓
 LIGHT GRAY
   ↓
 DARK GRAY
@@ -187,9 +153,7 @@ DARK GRAY
 BLACK
 ```
 
-Green is a SIGNAL, not a replacement for white.
-
-Primary content should remain white.
+Primary content and active interaction should remain white. State changes must remain legible in grayscale.
 
 ---
 
@@ -381,7 +345,7 @@ Default border:
 Interactive border:
 
 ```text
-1px solid #00FF00
+1px solid #F5F5F5
 ```
 
 Borders should define structure rather than decorate every element.
@@ -408,20 +372,15 @@ UI must not cover the scene unnecessarily.
 
 # 10. Glow
 
-Glow is allowed but must be restrained.
+Glow is reserved for the rendered environment.
 
 Use glow primarily for:
 
 - the black-hole environment
-- signal indicators
-- active states
-- selected objects
 - the accretion disk
 - intentional energy effects
 
-Do not apply text-shadow/glow to all green text.
-
-Do not make the UI look radioactive.
+Do not apply glow or decorative text shadows to DOM text or controls.
 
 ---
 

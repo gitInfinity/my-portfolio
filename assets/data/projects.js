@@ -7,6 +7,19 @@
  * are documented by the project owner or in the source repository.
  */
 export const PROJECT_DETAILS = Object.freeze({
+  MedlineAI: Object.freeze({
+    name: 'MedlineAI',
+    description: 'Repository metadata is loaded from GitHub when available.',
+    language: null,
+    problem: null,
+    solution: null,
+    architecture: Object.freeze([]),
+    technologies: Object.freeze([]),
+    results: null,
+    repo: 'https://github.com/gitInfinity/MedlineAI',
+    demo: 'assets/videos/2026-07-28 21-29-46.mkv',
+    verification: 'Architecture and metrics have not been published in this portfolio.',
+  }),
   FileChat: Object.freeze({
     name: 'FileChat',
     description: 'Repository metadata is loaded from GitHub when available.',
@@ -20,8 +33,8 @@ export const PROJECT_DETAILS = Object.freeze({
     demo: null,
     verification: 'Architecture and metrics have not been published in this portfolio.',
   }),
-  MedlineAI: Object.freeze({
-    name: 'MedlineAI',
+  'VoiceAI-Patient-Registration': Object.freeze({
+    name: 'VoiceAI-Patient-Registration',
     description: 'Repository metadata is loaded from GitHub when available.',
     language: null,
     problem: null,
@@ -29,8 +42,8 @@ export const PROJECT_DETAILS = Object.freeze({
     architecture: Object.freeze([]),
     technologies: Object.freeze([]),
     results: null,
-    repo: 'https://github.com/gitInfinity/MedlineAI',
-    demo: 'assets/videos/2026-07-28 21-29-46.mkv',
+    repo: 'https://github.com/gitInfinity/VoiceAI-Patient-Registration',
+    demo: null,
     verification: 'Architecture and metrics have not been published in this portfolio.',
   }),
 });

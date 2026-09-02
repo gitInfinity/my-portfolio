@@ -50,45 +50,44 @@ async function loadSkills() {
   }
 }
 
-async function priorityNames() {
+async function premiumProjectNames() {
   try {
     const data = await fetchJSON('./projects.json');
     if (Array.isArray(data)) return data.map(String);
-    if (Array.isArray(data?.priority)) return data.priority.map(String);
+    if (Array.isArray(data?.premium)) return data.premium.map(String);
   } catch (error) {
-    console.warn('[content] Project priority list unavailable:', error);
+    console.warn('[content] Premium project list unavailable:', error);
   }
   return [];
 }
 
 async function loadRepositories() {
-  const priorities = await priorityNames();
+  const premiumNames = await premiumProjectNames();
+  const fallbackProject = (name) => ({
+    name,
+    description: 'Repository information is temporarily unavailable.',
+    language: null,
+    html_url: `https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}`,
+    homepage: null,
+  });
+
   try {
     const repos = await fetchJSON(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`);
-    const remaining = repos.filter((repo) => !repo.fork);
-    const ordered = [];
-    priorities.forEach((name) => {
-      const index = remaining.findIndex((repo) => repo.name?.toLowerCase() === name.toLowerCase());
-      if (index >= 0) ordered.push(remaining.splice(index, 1)[0]);
-    });
-    return ordered.concat(remaining).slice(0, 6);
+    const publicRepos = repos.filter((repo) => !repo.fork);
+    return premiumNames.map((name) => (
+      publicRepos.find((repo) => repo.name?.toLowerCase() === name.toLowerCase()) || fallbackProject(name)
+    ));
   } catch (error) {
     console.warn('[content] GitHub API unavailable:', error);
-    return priorities.map((name) => ({
-      name,
-      description: 'Repository information is temporarily unavailable.',
-      language: null,
-      html_url: `https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}`,
-      homepage: null,
-    }));
+    return premiumNames.map(fallbackProject);
   }
 }
 
 function makeProjectCard(project) {
   const article = element('article', 'project-card');
   const meta = element('div', 'project-card__meta');
-  meta.append(element('span', '', project.language || 'Repository'));
-  const title = element('h3', '', project.name || 'Untitled repository');
+  meta.append(element('span', 'project-card__language', project.language || 'Repository'));
+  const title = element('h4', '', project.name || 'Untitled repository');
   const description = element('p', 'project-card__description', project.description || 'No repository description provided.');
   const tags = element('div', 'tech-tags');
   if (project.language) tags.append(element('span', 'tech-tag', project.language));
@@ -123,16 +122,34 @@ function makeProjectCard(project) {
   return article;
 }
 
+function makeProjectGroup(projects) {
+  const group = element('section', 'project-group');
+  const headingId = 'project-group-premium';
+  group.setAttribute('aria-labelledby', headingId);
+
+  const header = element('header', 'project-group__header');
+  const heading = element('h3', '', 'Premium projects');
+  heading.id = headingId;
+  const description = element('p', '', 'Complete end-to-end systems.');
+  header.append(heading, description);
+
+  const grid = element('div', 'projects-grid projects-grid--premium');
+  projects.forEach((project) => grid.append(makeProjectCard(project)));
+  group.append(header, grid);
+  return group;
+}
+
 async function loadProjects() {
   const container = document.getElementById('work-container');
   if (!container) return;
   try {
     const projects = await loadRepositories();
     container.replaceChildren();
+    projectCache.clear();
     projects.forEach((project) => {
       projectCache.set(project.name, project);
-      container.append(makeProjectCard(project));
     });
+    if (projects.length) container.append(makeProjectGroup(projects));
     if (!projects.length) container.append(element('p', 'loading-state', 'No public repositories were returned. Use the GitHub link below to continue.'));
   } finally {
     container.setAttribute('aria-busy', 'false');

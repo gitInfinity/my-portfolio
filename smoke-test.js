@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 
 const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const artifacts = path.join(__dirname, 'qa-artifacts');
+const projectConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8'));
+const expectedPremiumProjects = projectConfig.premium || [];
 fs.mkdirSync(artifacts, { recursive: true });
 
 function watchPage(page, errors) {
@@ -21,10 +23,19 @@ function watchPage(page, errors) {
 
 async function loadPortfolio(page) {
   await page.goto(`${baseUrl}/index.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.waitForFunction(() => {
-    const root = document.documentElement;
-    return root.classList.contains('webgl-ready') || root.classList.contains('no-webgl');
-  }, null, { timeout: 15000 });
+  try {
+    await page.waitForFunction(() => {
+      const root = document.documentElement;
+      return root.classList.contains('webgl-ready') || root.classList.contains('no-webgl');
+    }, null, { timeout: 15000 });
+  } catch (error) {
+    const runtime = await page.evaluate(() => ({
+      rootClass: document.documentElement.className,
+      sceneStatus: document.getElementById('scene-status')?.textContent,
+      scripts: [...document.scripts].map((script) => script.src || script.type || 'inline'),
+    }));
+    throw new Error(`${error.message}\nRuntime state: ${JSON.stringify(runtime)}`);
+  }
   await page.waitForFunction(() => document.querySelectorAll('#skillsContainer .skill-item').length > 0);
   await page.waitForFunction(() => document.querySelectorAll('#work-container .project-card').length > 0);
 }
@@ -63,6 +74,7 @@ async function measureFrameCadence(page, durationMs = 1500) {
       webglReady: document.documentElement.classList.contains('webgl-ready'),
       skills: document.querySelectorAll('#skillsContainer .skill-item').length,
       projects: document.querySelectorAll('#work-container .project-card').length,
+      projectOrder: [...document.querySelectorAll('#work-container .project-card h4')].map((heading) => heading.textContent.trim()),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }));
     await desktop.screenshot({ path: path.join(artifacts, 'desktop-hero.png'), fullPage: false });
@@ -124,6 +136,8 @@ async function measureFrameCadence(page, durationMs = 1500) {
     console.log('Errors:', allErrors.length ? allErrors.join('\n  ') : 'none');
 
     if (!desktopState.webglReady || desktopState.skills !== 8 || desktopState.projects < 2) failures.push('desktop content/runtime');
+    if (desktopState.projects !== expectedPremiumProjects.length) failures.push('non-premium project rendered');
+    if (desktopState.projectOrder.join('|') !== expectedPremiumProjects.join('|')) failures.push('premium project order');
     if (desktopState.overflow > 1 || mobileState.overflow > 1) failures.push('horizontal overflow');
     if (desktopMetrics.fps < 30) failures.push('frame cadence below 30 FPS');
     if (!dialogOpened || !dialogClosed) failures.push('project dialog keyboard flow');

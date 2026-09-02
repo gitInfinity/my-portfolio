@@ -1,6 +1,6 @@
 # Muhammad Rouhan's Portfolio
 
-Welcome to my personal portfolio website. I'm Muhammad Rouhan — an AI/ML Engineer and final-year CS student at FAST-NUCES Karachi. This site showcases my skills, projects, education, and experience.
+Welcome to my personal portfolio website. I'm Muhammad Rouhan — an AI/ML Engineer and Computer Science graduate from FAST-NUCES Karachi. This site showcases my skills, projects, education, and experience.
 
 **Live:** [Visit Now](https://gitInfinity.github.io/my-portfolio/)
 
@@ -34,7 +34,7 @@ Welcome to my personal portfolio website. I'm Muhammad Rouhan — an AI/ML Engin
 ├── index.html              # Main page — all sections in a single file
 ├── 404.html                # Custom 404 page
 ├── skills.json             # Skill names and icon URLs (rendered dynamically)
-├── projects.json           # Priority project names for GitHub API sorting
+├── projects.json           # Premium project classification and display order
 ├── README.md               # This file
 ├── AGENTS.md               # Agent coding conventions and rules
 ├── IMPLEMENTATION-PHASES.md # Phase-by-phase build plan
@@ -77,7 +77,7 @@ The site is a single-page application with the following sections, each as a `<s
 2. **About** — Bio, profile image, resume link, contact details
 3. **Skills** — Dynamically rendered from `skills.json` via `content.js`
 4. **Education** — Academic background with image cards
-5. **Work** — Projects dynamically fetched from GitHub API (latest 10 repos), priority sorted via `projects.json`
+5. **Work** — Curated premium end-to-end projects only
 6. **Experience** — FourMinds Software Engineer (Flutter) internship, Summer 2025
 7. **Contact** — Form powered by EmailJS with live chat via Tawk.to
 8. **Footer** — Quick links, contact info, social icons, scroll-to-top
@@ -98,7 +98,7 @@ The site is a single-page application with the following sections, each as a `<s
 Skills are loaded from `skills.json` — an array of objects with `name` and `icon` URL. `content.js` fetches this file and injects skill cards into the DOM.
 
 ### Dynamic Projects
-Projects are fetched from the GitHub API (`https://api.github.com/users/gitInfinity/repos`), sorted by priority names from `projects.json`, and displayed as project cards with name, description, language, and links. GitHub API rate-limits `file://` origin — serve over HTTP for full functionality.
+The premium project allowlist and display order live in `projects.json`. GitHub supplies current repository metadata for those projects when available; no demo or incomplete repositories are rendered. GitHub API rate-limits `file://` origin — serve over HTTP for full functionality.
 
 ### Contact Form
 Uses EmailJS with a public key to send form submissions. No backend required.
@@ -107,7 +107,7 @@ Uses EmailJS with a public key to send form submissions. No backend required.
 
 ## Design
 
-The site uses a dark theme (#0A0A0A background) with signal green (#00FF00) accents on black. Typography uses Inter (UI/body) and JetBrains Mono (labels/technical). All sizing uses `rem` units (base: 62.5% = 10px per rem).
+The site uses a near-black, monochrome interface where white inversion, subtle borders, and typography carry interactive emphasis. Thermal color is reserved for the rendered black-hole environment. Typography uses Inter (UI/body) and JetBrains Mono (labels/technical). All sizing uses `rem` units (base: 62.5% = 10px per rem).
 
 For the authoritative design system, see [design/DESIGN.md](design/DESIGN.md). Final verification is recorded in [design/QA-LOG.md](design/QA-LOG.md).
 

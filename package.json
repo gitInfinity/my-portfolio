@@ -1,7 +1,7 @@
 {
   "name": "portfolio_website",
   "version": "1.0.0",
-  "description": "Welcome to my personal portfolio website. I'm Muhammad Rouhan — an AI/ML Engineer and final-year CS student at FAST-NUCES Karachi. This site showcases my skills, projects, education, and experience.",
+  "description": "Welcome to my personal portfolio website. I'm Muhammad Rouhan — an AI/ML Engineer and Computer Science graduate from FAST-NUCES Karachi. This site showcases my skills, projects, education, and experience.",
   "main": "index.js",
   "scripts": {
     "start": "node server.cjs",

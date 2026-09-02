@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
 const NODE_STYLES = Object.freeze({
-  inactive: { color: 0x252525, ring: 0x087a32, opacity: 0.52, label: 0.58, scale: 1 },
-  hovered: { color: 0xc7ffd7, ring: 0x19f26f, opacity: 0.9, label: 0.92, scale: 1.08 },
-  selected: { color: 0xffffff, ring: 0x2cff7a, opacity: 1, label: 1, scale: 1.16 },
+  inactive: { color: 0x252525, ring: 0x4a4a4a, opacity: 0.52, label: 0.58, scale: 1 },
+  hovered: { color: 0xbdbdbd, ring: 0xf5f5f5, opacity: 0.9, label: 0.92, scale: 1.08 },
+  selected: { color: 0xffffff, ring: 0xffffff, opacity: 1, label: 1, scale: 1.16 },
 });
 
 export class ProjectNode extends THREE.Group {
@@ -109,7 +109,7 @@ export class ProjectNode extends THREE.Group {
     const context = canvas.getContext('2d');
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.font = '500 18px "JetBrains Mono", "Courier New", monospace';
-    context.fillStyle = 'rgba(44, 255, 122, 0.82)';
+    context.fillStyle = 'rgba(245, 245, 245, 0.72)';
     context.fillText('PROJECT', 18, 32);
     context.font = '600 27px "Inter", Arial, sans-serif';
     context.fillStyle = 'rgba(255, 255, 255, 0.96)';

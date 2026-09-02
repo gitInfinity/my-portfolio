@@ -39,8 +39,8 @@ Work through every row that applies to the feature you built.
 
 ```text
 [ ] Background remains overwhelmingly black/near-black
-[ ] Green (or the chosen signal color) is used as a SIGNAL, not a fill color
-[ ] White carries primary content — green has not replaced it
+[ ] DOM chrome remains monochrome; approved portrait and technology-logo color stays contained to media
+[ ] White carries primary content and interactive emphasis
 [ ] No new background color was introduced without a stated reason
 [ ] Typography uses only the two defined typefaces, in their defined roles
 [ ] No pill shapes, no giant rounded cards, no glassmorphism stacks
@@ -121,7 +121,7 @@ Work through every row that applies to the feature you built.
 [ ] Feature is fully usable with WebGL disabled
 [ ] Feature is fully usable with keyboard only
 [ ] Focus state is visible and matches the defined focus treatment
-[ ] Feature does not rely on green alone to communicate state
+[ ] Feature does not rely on color alone to communicate state
 [ ] No essential content exists only inside the canvas
 ```
 
