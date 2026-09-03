@@ -312,7 +312,7 @@ function initContactForm() {
     status.dataset.state = 'pending';
     try {
       if (!window.emailjs) throw new Error('Email service is unavailable');
-      window.emailjs.init('user_TTDmetQLYgWCLzHTDgqxm');
+      window.emailjs.init('HWsLF-MxP23TVwPoN');
       await window.emailjs.sendForm('contact_service', 'template_contact', form);
       form.reset();
       status.textContent = 'Message sent. Thank you — I’ll get back to you soon.';
