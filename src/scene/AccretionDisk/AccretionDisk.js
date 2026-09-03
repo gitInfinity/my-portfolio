@@ -132,24 +132,24 @@ const FRAGMENT_SHADER = `
     float raggedEdge = smoothstep(0.48 + broadClouds * 0.18, 0.98, radial);
     density *= mix(1.0, 0.12 + fineFilaments * 0.58, raggedEdge);
 
-    // The inner heat spreads into the body before cooling to a faint rust fringe.
-    float hotBand = exp(-pow((radial - 0.075) / 0.16, 2.0));
+    // The inner edge is deliberately narrow and hotter than the broad warm flow.
+    float hotBand = exp(-pow((radial - 0.035) / 0.062, 2.0));
     float heat = pow(1.0 - radial, 2.2);
-    vec3 blueWhite = vec3(1.38, 1.5, 1.7);
-    vec3 warmWhite = vec3(1.16, 1.0, 0.72);
-    vec3 amber = vec3(1.04, 0.58, 0.14);
-    vec3 ember = vec3(0.3, 0.075, 0.012);
-    vec3 temperature = mix(ember, amber, smoothstep(0.0, 0.42, heat));
-    temperature = mix(temperature, warmWhite, smoothstep(0.28, 0.76, heat));
-    temperature = mix(temperature, blueWhite, hotBand * 0.9);
-    temperature += vec3(0.2, 0.1, 0.018) * ridgedFilaments * (1.0 - radial);
+    vec3 blueWhite = vec3(1.5, 1.67, 2.0);
+    vec3 warmWhite = vec3(1.3, 1.02, 0.62);
+    vec3 amber = vec3(0.94, 0.24, 0.035);
+    vec3 ember = vec3(0.24, 0.025, 0.006);
+    vec3 temperature = mix(ember, amber, smoothstep(0.02, 0.58, heat));
+    temperature = mix(temperature, warmWhite, smoothstep(0.55, 0.9, heat));
+    temperature = mix(temperature, blueWhite, hotBand * 0.88);
+    temperature += vec3(0.2, 0.055, 0.008) * ridgedFilaments * (1.0 - radial);
 
     // Camera-relative tangential velocity supplies the recognizable Doppler split:
     // the approaching flow is brighter and cooler, the receding flow dimmer and redder.
     float towardCamera = clamp(dot(normalize(vViewTangent), normalize(vViewDirection)), -1.0, 1.0);
     float approaching = smoothstep(-0.68, 0.68, towardCamera);
     float doppler = mix(0.46, 1.62, approaching);
-    temperature *= mix(vec3(1.0, 0.76, 0.5), vec3(1.02, 1.08, 1.2), approaching);
+    temperature *= mix(vec3(1.0, 0.55, 0.32), vec3(1.02, 1.08, 1.2), approaching);
 
     float depthBias = 0.76 + 0.24 * smoothstep(-0.16, 0.16, vObjectPosition.y);
     density *= depthBias;
