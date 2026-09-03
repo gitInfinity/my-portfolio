@@ -45,8 +45,8 @@ export const SECTION_THRESHOLDS = Object.freeze(
 // movementIntensity: 0 (static) – 1 (full parallax / orbit influence)
 export const CAMERA_STATES = {
   [CameraState.ARRIVAL]: {
-    position:            { x: 4.2, y: 7.2, z: 7.2 },
-    target:              { x: -1.6, y: -0.2, z: 0 },
+    position:            { x: 3.2, y: 5.4, z: 5.4 },
+    target:              { x: -1.2, y: -0.2, z: 0 },
     fov:                 50,
     movementIntensity:   0.05,
     description: 'Distant establishing shot — black hole feels enormous, large negative space.',
