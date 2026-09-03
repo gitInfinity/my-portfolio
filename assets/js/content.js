@@ -93,7 +93,7 @@ function makeProjectCard(project) {
   if (project.language) tags.append(element('span', 'tech-tag', project.language));
 
   const actions = element('div', 'project-card__actions');
-  const details = element('button', 'btn project-detail-btn', 'Inspect project');
+  const details = element('button', 'btn project-detail-btn', 'View architecture');
   details.type = 'button';
   details.dataset.project = project.name || '';
   details.setAttribute('aria-haspopup', 'dialog');
@@ -234,20 +234,11 @@ function initProjectDialog() {
   if (!panel) return;
   const fields = {
     name: document.getElementById('detail-project-name'),
-    language: document.getElementById('detail-project-lang'),
-    description: document.getElementById('detail-description'),
-    architecture: document.getElementById('detail-architecture-list'),
+    architecture: document.getElementById('detail-architecture-summary'),
     architectureSection: document.getElementById('detail-architecture-section'),
-    problem: document.getElementById('detail-problem'),
-    problemSection: document.getElementById('detail-problem-section'),
-    solution: document.getElementById('detail-solution'),
-    solutionSection: document.getElementById('detail-solution-section'),
     technologies: document.getElementById('detail-technologies'),
     technologiesSection: document.getElementById('detail-technologies-section'),
-    results: document.getElementById('detail-results'),
-    resultsSection: document.getElementById('detail-results-section'),
     repo: document.getElementById('detail-repo-link'),
-    demo: document.getElementById('detail-demo-link'),
   };
   let notifySceneOnClose = false;
   const dialog = createDialogController(panel, closeButton, {
@@ -262,38 +253,21 @@ function initProjectDialog() {
   function populate({ name, repo, detail = {}, repository = {} }) {
     const verified = detail.verified === true;
     fields.name.textContent = name || repository.name || 'Project';
-    fields.language.textContent = repository.language || (verified ? detail.language : '') || 'Public repository';
-    fields.description.textContent = repository.description || detail.description || 'Open the repository for the current project documentation.';
 
-    fields.architecture.replaceChildren();
-    const architecture = verified && Array.isArray(detail.architecture) ? detail.architecture : [];
-    architecture.forEach((step) => fields.architecture.append(element('li', '', String(step))));
-    setSection(fields.architectureSection, architecture.length > 0);
-
-    const problem = verified ? String(detail.problem || '') : '';
-    const solution = verified ? String(detail.solution || '') : '';
-    fields.problem.textContent = problem;
-    fields.solution.textContent = solution;
-    setSection(fields.problemSection, Boolean(problem));
-    setSection(fields.solutionSection, Boolean(solution));
+    const architecture = verified ? String(detail.architectureSummary || '') : '';
+    fields.architecture.textContent = architecture;
+    setSection(fields.architectureSection, Boolean(architecture));
 
     fields.technologies.replaceChildren();
-    const technologies = repository.language ? [repository.language] : (verified && Array.isArray(detail.technologies) ? detail.technologies : []);
+    const technologies = verified && Array.isArray(detail.technologies)
+      ? detail.technologies
+      : [repository.language].filter(Boolean);
     technologies.forEach((technology) => fields.technologies.append(element('span', 'tech-tag', String(technology))));
     setSection(fields.technologiesSection, technologies.length > 0);
-
-    // Metrics remain hidden unless data explicitly declares that it was verified.
-    fields.results.replaceChildren();
-    const results = detail.resultsVerified === true ? (Array.isArray(detail.results) ? detail.results : [detail.results]).filter(Boolean) : [];
-    results.forEach((result) => fields.results.append(element('p', '', String(result))));
-    setSection(fields.resultsSection, results.length > 0);
 
     const repoUrl = validExternalUrl(repository.html_url || repo || detail.repo);
     fields.repo.hidden = !repoUrl;
     if (repoUrl) fields.repo.href = repoUrl;
-    const demoUrl = verified ? validExternalUrl(detail.demo) : '';
-    fields.demo.hidden = !demoUrl;
-    if (demoUrl) fields.demo.href = demoUrl;
   }
 
   document.addEventListener('click', async (event) => {
