@@ -141,7 +141,6 @@ export class BlackHole extends THREE.Object3D {
     this.photonRing = new THREE.Mesh(photonGeometry, photonMaterial);
     this.photonRing.name = 'photon-ring';
     this.photonRing.renderOrder = 3;
-    this.photonRing.visible = false;
     this.add(this.photonRing);
 
     const lensingGeometry = new THREE.SphereGeometry(
