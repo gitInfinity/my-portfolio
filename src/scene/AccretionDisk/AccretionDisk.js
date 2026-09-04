@@ -64,7 +64,7 @@ const FRAGMENT_SHADER = `
   float valueNoise(vec2 p) {
     vec2 cell = floor(p);
     vec2 local = fract(p);
-    vec2 blend = local * local * (3.0 - 2.0 * local);
+    vec2 blend = local * local * local * (local * (local * 6.0 - 15.0) + 10.0);
     return mix(
       mix(hash(cell), hash(cell + vec2(1.0, 0.0)), blend.x),
       mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), blend.x),
@@ -75,11 +75,12 @@ const FRAGMENT_SHADER = `
   float fbm(vec2 p) {
     float value = 0.0;
     float amplitude = 0.5;
+    mat2 octaveRotation = mat2(0.8, -0.6, 0.6, 0.8);
     for (int octave = 0; octave < ${MAX_FBM_OCTAVES}; octave++) {
       if (octave < uFbmOctaves) {
         value += amplitude * valueNoise(p);
       }
-      p = p * 2.03 + vec2(17.17, 9.31);
+      p = octaveRotation * p * 2.03 + vec2(17.17, 9.31);
       amplitude *= 0.5;
     }
     return value;
@@ -155,7 +156,8 @@ const FRAGMENT_SHADER = `
     density *= depthBias;
 
     float alpha = density * uOpacity * mix(0.72, 1.0, approaching);
-    if (alpha < 0.012) discard;
+    alpha *= smoothstep(0.003, 0.018, alpha);
+    if (alpha < 0.001) discard;
     float hotEmission = hotBand * mix(0.9, 1.8, approaching);
     vec3 radiance = temperature * (mix(0.28, 0.82, density) + hotEmission) * doppler;
     gl_FragColor = vec4(radiance, alpha);

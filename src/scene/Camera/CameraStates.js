@@ -47,7 +47,7 @@ export const CAMERA_STATES = {
   [CameraState.ARRIVAL]: {
     position:            { x: 3.2, y: 5.4, z: 5.4 },
     target:              { x: -1.2, y: -0.2, z: 0 },
-    fov:                 50,
+    fov:                 48,
     movementIntensity:   0.05,
     description: 'Distant establishing shot — black hole feels enormous, large negative space.',
   },
