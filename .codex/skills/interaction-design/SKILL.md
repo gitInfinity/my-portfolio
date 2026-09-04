@@ -1,41 +1,31 @@
 ---
 name: interaction-design
-description: Design or review portfolio interactions across navigation, HUD, scrolling, project nodes, panels, hover, focus, keyboard, touch, and reduced-motion behavior.
+description: Design or review portfolio interactions across navigation, scrolling, cards, dialogs, hover, focus, keyboard, touch, forms, and reduced-motion behavior.
 ---
 
 # Interaction Design
 
 ## Purpose
 
-Use this skill for how users navigate, discover, select, dismiss, and understand interactive elements across DOM and WebGL layers.
+Use this skill for how visitors navigate, discover, select, dismiss, and understand interactive elements in the portfolio.
 
-## Required Context
+## Required context
 
-Read only the documents relevant to the interaction:
+Read `design/02-layout.md`, `design/03-components.md`, `design/04-motion.md`, `design/05-accessibility.md`, and `design/06-quality-bar.md` as relevant. Inspect the semantic control and its JavaScript handler before changing shared behavior.
 
-- Motion and transitions: `design/06-motion.md`
-- Navigation, HUD, controls, and panels: `design/07-ui.md`
-- Project interaction: `design/08-projects.md`
-- Responsive behavior: `design/09-layout.md`
-- Keyboard, touch, reduced motion, and alternatives: `design/11-accessibility.md`
-- Final acceptance: `design/12-qualtiy-bar.md`
+## Rules
 
-Inspect both the DOM handler and the corresponding Three.js interaction before changing shared behavior.
-
-## Interaction Rules
-
-- Every important WebGL action must have an understandable DOM equivalent.
-- States must be distinguishable as inactive, hover/focus, selected, and disabled where applicable.
-- Do not hide essential information behind hover.
-- Support keyboard activation, Escape dismissal, visible focus, and practical touch targets.
-- Keep scrolling predictable; never trap the user in camera choreography.
-- Synchronize project selection and dismissal across 3D nodes, cards, and detail panels.
-- Preserve reduced-motion behavior and semantic content when visual effects are unavailable.
+- Distinguish default, hover/focus, selected, pending, error, success, and disabled states where applicable.
+- Do not hide essential information or actions behind hover.
+- Support keyboard activation, Escape dismissal, focus return, visible focus, and practical touch targets.
+- Keep scrolling in normal document flow and navigation predictable.
+- Preserve reduced-motion behavior and semantic content when enhancements are unavailable.
+- Do not use animation as the only signal of state.
 
 ## Validation
 
-Test mouse, keyboard-only, and touch-sized layouts. Traverse forward and backward, open and close every overlay, check focus behavior, and verify no interaction depends solely on color or animation.
+Test mouse, keyboard-only, and touch-sized layouts. Traverse the full page, open and close every overlay, submit representative valid and invalid form states, and verify no interaction depends only on color or motion.
 
 ## Boundaries
 
-Do not fabricate project content or alter rendering aesthetics beyond what interaction feedback requires.
+Do not fabricate content or alter visual treatment beyond what interaction feedback requires.

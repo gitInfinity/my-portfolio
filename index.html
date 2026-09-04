@@ -1,35 +1,21 @@
 <!doctype html>
-<html lang="en" class="webgl-pending">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="keywords" content="muhammad rouhan, portfolio, ai systems engineer, machine learning, llm, rag, fast nuces, karachi">
   <meta name="description" content="Muhammad Rouhan — AI Systems Engineer specializing in LLMs, RAG, and production AI systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/png">
   <title>Muhammad Rouhan | AI Systems Engineer</title>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./assets/vendor/three/build/three.module.min.js",
-        "three/addons/": "./assets/vendor/three/addons/"
-      }
-    }
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to portfolio content</a>
-  <canvas id="scene-canvas" aria-hidden="true" role="presentation"></canvas>
-  <div class="scene-fallback" id="scene-fallback" role="status" aria-live="polite">
-    <span class="scene-fallback__mark" aria-hidden="true"></span>
-    <span id="scene-status">Initializing visual environment</span>
-  </div>
   <header class="site-header">
     <a href="#home" class="logo" aria-label="Muhammad Rouhan, home">M. Rouhan</a>
     <button id="menu" class="menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
@@ -153,21 +139,9 @@
   <a href="#home" aria-label="Back to top" class="scroll-top" id="scroll-top"><span aria-hidden="true">↑</span></a>
   <script src="./assets/js/content.js"></script>
   <script type="module" src="./assets/js/nav.js"></script>
-  <script type="module">
-    const root = document.documentElement;
-    const canvas = document.getElementById('scene-canvas');
-    const status = document.getElementById('scene-status');
-    const setState = (state, message = '') => {
-      root.classList.remove('webgl-pending', 'webgl-ready', 'no-webgl');
-      root.classList.add(state);
-      if (message && status) status.textContent = message;
-      window.dispatchEvent(new CustomEvent('webgl-state-change', { detail: { state, message } }));
-    };
-    canvas?.addEventListener('webglcontextlost', (event) => { event.preventDefault(); setState('no-webgl', 'Interactive environment unavailable. Portfolio content remains fully accessible.'); });
-    import('./src/main.js').then(({ init }) => Promise.resolve(init())).catch((error) => {
-      console.warn('[portfolio] WebGL enhancement unavailable:', error);
-      setState('no-webgl', 'Interactive environment unavailable. Portfolio content remains fully accessible.');
-    });
+  <script>
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () { var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0]; s1.async = true; s1.src = 'https://embed.tawk.to/60df10bf7f4b000ac03ab6a8/1f9jlirg6'; s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*'); s0.parentNode.insertBefore(s1, s0); })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 </body>

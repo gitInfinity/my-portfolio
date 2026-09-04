@@ -240,13 +240,7 @@ function initProjectDialog() {
     technologiesSection: document.getElementById('detail-technologies-section'),
     repo: document.getElementById('detail-repo-link'),
   };
-  let notifySceneOnClose = false;
-  const dialog = createDialogController(panel, closeButton, {
-    onClose: () => {
-      if (notifySceneOnClose) window.dispatchEvent(new CustomEvent('project-deselected', { detail: { source: 'dom' } }));
-      notifySceneOnClose = false;
-    },
-  });
+  const dialog = createDialogController(panel, closeButton);
 
   function setSection(section, visible) { if (section) section.hidden = !visible; }
 
@@ -279,22 +273,7 @@ function initProjectDialog() {
     try { detail = (await import('../data/projects.js')).PROJECT_DETAILS?.[name] || {}; }
     catch (error) { console.warn('[content] Extended project detail unavailable:', error); }
     populate({ name, repository, detail });
-    notifySceneOnClose = true;
     dialog.open(button);
-    window.dispatchEvent(new CustomEvent('project-selected', { detail: { name, repo: repository.html_url, source: 'dom' } }));
-  });
-
-  window.addEventListener('project-selected', (event) => {
-    if (event.detail?.source === 'dom') return;
-    const name = event.detail?.name;
-    populate({ ...event.detail, repository: projectCache.get(name) || {} });
-    notifySceneOnClose = true;
-    dialog.open(document.activeElement);
-  });
-  window.addEventListener('project-deselected', (event) => {
-    if (event.detail?.source === 'dom') return;
-    notifySceneOnClose = false;
-    dialog.close();
   });
 }
 

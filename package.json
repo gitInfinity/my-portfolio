@@ -21,7 +21,6 @@
   "homepage": "https://github.com/gitInfinity/my-portfolio#readme",
   "devDependencies": {
     "@playwright/test": "^1.62.1",
-    "playwright": "^1.62.1",
-    "three": "0.185.1"
+    "playwright": "^1.62.1"
   }
 }

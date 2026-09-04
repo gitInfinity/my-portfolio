@@ -1,37 +1,28 @@
-# Architecture & Stack Decision
+# Architecture
 
-## Chosen Stack
-**Vanilla Three.js** (no React, no bundler) will be used for the Phase 3 black‑hole PoC.
+## Decision
 
-## Rationale
-- **Minimal migration cost** – the current portfolio is a single static HTML page with a handful of JS utilities. Adding a `<canvas>` and a few JS modules is far simpler than converting the whole site to a React application and introducing a build pipeline (Webpack/ Vite, JSX transpilation, etc.).
-- **Rapid prototyping** – Three.js can be loaded via a CDN or an npm install and works directly in the browser, allowing us to iterate on shaders and post‑processing without the overhead of a React‑Three‑Fiber component hierarchy.
-- **Future extensibility** – Should we later decide to overlay UI elements (menus, cards, etc.) we can still integrate React on top of the existing Three.js canvas, but the PoC’s primary goal is to showcase the 3‑D black‑hole experience, not UI composition.
-- **Performance** – Removing the heavy React runtime reduces bundle size and improves initial load time, which helps meet the 60 FPS target on low‑end devices.
+The portfolio is a static, single-page site built with plain semantic HTML, CSS, and vanilla JavaScript. It has no framework, application bundler, build step, 3D scene, or WebGL runtime.
 
-## Estimated Migration Effort
-| Task | Approx. effort |
-|------|----------------|
-| Add Three.js canvas & minimal scene setup | ~0.5 day |
-| Create modular Three.js source files (black‑hole, shaders, camera, post‑processing) | ~1 day |
-| Integrate PoC into existing `index.html` (replace most UI with canvas) | ~0.5 day |
-| **Total** | **≈ 2 days** |
+This decision supersedes the previous vanilla Three.js black-hole architecture. The portfolio has made a full design pivot from a cinematic space experience to a light, minimal, document-flow layout, so retaining the former rendering stack would add complexity without serving the design.
 
-If we were to adopt **React + React‑Three‑Fiber**, the effort would increase dramatically:
-- Set up a React project (Vite/Next.js) – 0.5 day
-- Port existing static HTML sections to React components – ~1‑2 days
-- Add React‑Three‑Fiber bindings and rewrite the three‑js scene as components – ~1 day
-- Configure bundler, ESLint, testing, etc. – 0.5 day
-- **Total** ≈ 3‑4 days plus ongoing maintenance overhead.
+## Runtime structure
 
-## Excluded / Not Required Dependencies
-- `react`, `react-dom`, `react-scripts` or any Next.js/Vite tooling.
-- JSX/TSX loaders, Babel, or Webpack configuration.
-- UI‑focused libraries such as `@emotion/react`, `styled-components`.
-- State‑management libraries (Redux, Zustand) – not needed for a visual‑only PoC.
+- `index.html` owns the semantic page structure and third-party service script tags.
+- `assets/css/main.css` will be the single live stylesheet after Phase 1.
+- `assets/js/content.js` renders verified skills and projects and retains the existing GitHub and EmailJS integrations.
+- `assets/js/nav.js` handles accessible navigation and section state.
+- `skills.json`, `projects.json`, and `assets/data/projects.js` remain the content sources; personal facts are not duplicated into new data stores.
+- `assets/images/` and `assets/videos/` remain static media sources.
 
-## Next Steps
-1. **Implement the PoC** – create a minimal `src/` folder with modular Three.js files, GLSL shaders, and a `main.js` entry point that injects a `<canvas>` into the page.
-2. **Run & verify** – launch locally, measure FPS, test on desktop and mobile, and report findings.
+All essential information must remain available in the DOM. JavaScript enhances content loading, dialogs, navigation, and form submission but is not a substitute for meaningful structure.
 
----
+## Dependencies
+
+No production package dependency is required for the layout. Existing EmailJS and Tawk.to service scripts remain externally loaded with their verified configuration. Playwright stays as a development-only QA dependency.
+
+Interface icons will use small inline SVGs in the markup or rendering templates, with `currentColor`, a consistent outline stroke, and accessible labels where the icon carries meaning. This avoids adding an icon-library dependency. The existing Font Awesome reference may remain only until the relevant markup is replaced during implementation.
+
+## Delivery
+
+There is no build output. GitHub Pages serves the repository root, and `npm start` runs the local static server for development. Implementation proceeds through `IMPLEMENTATION-PHASES.md` and is reviewed against `design/06-quality-bar.md`.

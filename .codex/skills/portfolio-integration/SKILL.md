@@ -1,39 +1,33 @@
 ---
 name: portfolio-integration
-description: Integrate the portfolio's semantic HTML, design-system CSS, content data, GitHub projects, contact services, navigation, and Three.js scene without breaking cross-layer behavior.
+description: Integrate the portfolio's semantic HTML, light design-system CSS, content data, GitHub projects, contact services, and navigation without breaking cross-layer behavior.
 ---
 
 # Portfolio Integration
 
 ## Purpose
 
-Use this skill for changes that cross the DOM, CSS, content modules, and Three.js boundary or affect the portfolio as a complete product.
+Use this skill for changes that cross HTML, CSS, content modules, navigation, data, and services or affect the portfolio as a complete product.
 
-## Required Context
+## Required context
 
-Start with:
+Read `AGENTS.md`, `README.md`, `ARCHITECTURE.md`, `IMPLEMENTATION-PHASES.md`, and `design/DESIGN.md`, then only the design documents governing the affected sections. Inspect `index.html`, the active stylesheet, `assets/js/content.js`, and `assets/js/nav.js` when their interfaces are involved.
 
-- `AGENTS.md`
-- `README.md`
-- `IMPLEMENTATION-PHASES.md`
-- `design/DESIGN.md`
+## Rules
 
-Then read only the design documents governing the affected sections. Inspect `index.html`, both active stylesheets, `assets/js/content.js`, `assets/js/nav.js`, and `src/main.js` when their interfaces are involved.
-
-## Integration Rules
-
-- Keep the site semantic and usable without depending on the canvas for content.
-- Maintain script loading mode, import paths, and CDN version compatibility.
-- Keep `skills.json`, `projects.json`, and project-detail data as the content sources; do not invent personal facts, architecture, or metrics.
-- Synchronize DOM section IDs with navigation, HUD labels, camera states, and scroll logic.
-- Preserve EmailJS, Tawk.to, GitHub API, video modal, and fallback behavior when touching their integration points.
-- Avoid duplicate listeners, competing scroll systems, and conflicting legacy/new CSS rules.
-- Update `README.md` whenever the project structure or supported workflow changes.
+- Keep the site semantic and usable when JavaScript or remote services fail.
+- Maintain script loading mode, import paths, and verified service identifiers.
+- Keep `skills.json`, `projects.json`, and verified project detail as content sources; do not invent personal facts, architecture, or metrics.
+- Synchronize section IDs with navigation and deep links.
+- Preserve EmailJS, Tawk.to, GitHub priority ordering, video dialogs, direct contact alternatives, and local fallbacks when touching those paths.
+- Do not fabricate a missing integration; request verified configuration.
+- Avoid duplicate listeners and conflicting legacy/new CSS rules.
+- Update `README.md` whenever structure or workflow changes.
 
 ## Validation
 
-Serve the site over HTTP and verify module loading, console output, local JSON requests, navigation, dynamic skills/projects, project details, responsive layout, and the semantic page when WebGL or remote services fail.
+Serve the site and verify console output, local JSON requests, navigation, dynamic content, project details, responsive layout, keyboard paths, and remote-service failure behavior.
 
 ## Boundaries
 
-Do not redesign specialist rendering or camera systems incidentally. Route focused visual, shader, camera, performance, interaction, or QA work to the corresponding skill when it is separately in scope.
+Use the design documents for presentation and the interaction or QA workflow for focused review.

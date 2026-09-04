@@ -1,4 +1,4 @@
-/* Keyboard-accessible navigation, section state, HUD, and native scrolling. */
+/* Keyboard-accessible navigation, section state, and native scrolling. */
 'use strict';
 
 let initialized = false;
@@ -83,7 +83,6 @@ function initNav() {
     update();
   }
 
-  window.addEventListener('section-change', (event) => activateSection(event.detail?.section || event.detail?.id));
   window.addEventListener('scroll', () => scrollTop?.classList.toggle('active', window.scrollY > window.innerHeight * .65), { passive: true });
   window.addEventListener('resize', () => { if (window.innerWidth > 767 && menuIsOpen()) closeMenu(); }, { passive: true });
   activateSection(location.hash.slice(1) || 'home');
