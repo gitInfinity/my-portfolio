@@ -9,7 +9,7 @@ This decision supersedes the previous vanilla Three.js black-hole architecture. 
 ## Runtime structure
 
 - `index.html` owns the semantic page structure and third-party service script tags.
-- `assets/css/main.css` will be the single live stylesheet after Phase 1.
+- `assets/css/main.css` is the single live stylesheet.
 - `assets/js/content.js` renders verified skills and projects and retains the existing GitHub and EmailJS integrations.
 - `assets/js/nav.js` handles accessible navigation and section state.
 - `skills.json`, `projects.json`, and `assets/data/projects.js` remain the content sources; personal facts are not duplicated into new data stores.
@@ -21,7 +21,7 @@ All essential information must remain available in the DOM. JavaScript enhances 
 
 No production package dependency is required for the layout. Existing EmailJS and Tawk.to service scripts remain externally loaded with their verified configuration. Playwright stays as a development-only QA dependency.
 
-Interface icons will use small inline SVGs in the markup or rendering templates, with `currentColor`, a consistent outline stroke, and accessible labels where the icon carries meaning. This avoids adding an icon-library dependency. The existing Font Awesome reference may remain only until the relevant markup is replaced during implementation.
+Interface icons use small inline SVGs in the markup or rendering templates, with `currentColor`, a consistent outline stroke, and accessible labels where the icon carries meaning. This avoids adding an icon-library dependency.
 
 ## Delivery
 

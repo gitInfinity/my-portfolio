@@ -1,60 +1,67 @@
 # Implementation Phases
 
-This plan replaces the previous rendering-led roadmap. Each phase uses the light minimal design documents in `design/` and preserves verified content and service integrations.
+The light minimal redesign is implemented with semantic HTML, one shared stylesheet, vanilla JavaScript, and the repository's verified content and integrations.
 
 ## Phase 0 — Cleanup and documentation — complete
 
-- Removed the former rendering source, vendored runtime, dependency, import map, bootstrap code, and theme stylesheets.
-- Replaced the architecture decision and design documentation.
-- Preserved `skills.json`, `projects.json`, project metadata, images, personal content, GitHub priority ordering, EmailJS configuration, Tawk.to configuration, and service-facing content code.
-- Updated repository guidance and baseline smoke coverage to match the static architecture.
+- Removed the former rendering source, vendored runtime, dependency, import map, bootstrap code, and superseded theme stylesheets.
+- Replaced the architecture decision, design documents, repository guidance, and project-specific agent workflows.
+- Preserved verified data, personal content, images, GitHub ordering, EmailJS, and Tawk.to configuration.
 
-Exit check: no stale implementation import or dependency remains, the new documents stand alone, and implementation stops pending approval.
+## Phase 1 — Visual foundation — complete
 
-## Phase 1 — Visual foundation
+- Created `assets/css/main.css` from `design/01-visual-language.md`.
+- Implemented the white and neutral palette, Inter type system, spacing, radii, hairline borders, restrained portrait/badge shadows, focus styles, and reduced-motion treatment.
+- Verified that no background gradient or removed visual treatment is present.
 
-Create `assets/css/main.css` from `design/01-visual-language.md`. Establish only the documented color, typography, spacing, radius, border, focus, and shadow tokens before changing section markup. Reconnect the stylesheet after the new foundation exists.
+## Phase 2 — Navigation and hero — complete
 
-Exit check: tokens match the design source, global text contrast is verified, and no removed aesthetic treatment returns.
+- Rebuilt the navigation around Home, Skills, Experience, Projects, and Contact.
+- Implemented the responsive two-column hero with real name, role, summary, résumé link, social links, existing portrait, CTAs, and availability treatment requested by the approved design brief.
+- Added the accessible mobile menu and normal document-flow navigation.
 
-## Phase 2 — Navigation and hero
+## Phase 3 — Skills — complete
 
-Rebuild the navigation and hero from `design/02-layout.md` and `design/03-components.md`. Use the real name, role, tagline, résumé URL, social links, and an existing profile image. Keep availability language truthful and confirm it before publishing if its status is uncertain.
+- Read all eight entries from `skills.json`.
+- Derived three current categories—AI & Orchestration, Languages & Data, and Developer Tools—without copying reference-site example content.
+- Rendered content-sized cards with outline category icons and filled gray skill tags.
 
-Exit check: desktop and mobile navigation are keyboard-usable; the hero stacks cleanly; links and portrait media are verified.
+## Phase 4 — Experience and education — complete
 
-## Phase 3 — Skills
+- Added the verified FourMinds Software Engineer (Flutter) internship for Summer 2025.
+- Presented the FAST-NUCES and Nixor College records as clearly labeled education.
+- Kept experience technology tags outlined and distinct from skill tags.
 
-Read the current entries in `skills.json`, derive honest categories from that data, and render responsive skill cards. Do not copy the reference site's illustrative categories or tags. Skill tags use the filled gray treatment.
+## Phase 5 — Projects — complete
 
-Exit check: every displayed skill maps to source data, the grid collapses without overflow, and card heights follow content.
+- Preserved the existing GitHub API fetch and `projects.json` priority order.
+- Rebuilt project cards, local failure copy, repository links, the MedlineAI demo, and accessible verified-detail dialogs.
+- Kept architecture and technology detail sourced from `assets/data/projects.js`.
 
-## Phase 4 — Experience and education
+## Phase 6 — Contact — complete
 
-Present the real FourMinds Flutter internship from Summer 2025 and the verified education timeline using the experience-card language. Do not invent employers, responsibilities, dates, results, or extra roles. Technology tags use the outlined white treatment.
+- Re-skinned the existing contact form and preserved its EmailJS public key, service ID, template ID, pending/success/error behavior, and direct email alternative.
+- Preserved the verified Tawk.to embed.
+- Automated QA does not submit the live form because that would send a real message.
 
-Exit check: all facts trace to repository content or user confirmation and metadata remains readable on small screens.
+## Phase 7 — Responsive pass — complete
 
-## Phase 5 — Projects
+- Added three-to-two-to-one column grid behavior, single-column hero/contact layouts, compact experience metadata, mobile menu behavior, and narrow dialog/action layouts.
+- Verified zero horizontal overflow at desktop and 320px viewport widths.
 
-Preserve the existing GitHub API fetch, `projects.json` allowlist and ordering behavior, and verified details in `assets/data/projects.js`. Re-skin project presentation by extending the established card system rather than introducing a separate visual language.
+## Phase 8 — Accessibility and final QA — complete
 
-Exit check: priority ordering and local fallback behavior are tested; no unverified metrics or architecture claims appear.
+- Verified semantic landmarks, heading hierarchy, keyboard menu and dialog behavior, focus return, visible focus, contrast-safe metadata, reduced motion, and remote-data fallbacks.
+- Replaced the unrelated legacy 404 template with the shared light design.
+- `npm test` covers dynamic data, project ordering, tag treatments, desktop/mobile overflow, menu state, dialog focus, reduced motion, 404 rendering, and browser/local-request errors.
 
-## Phase 6 — Contact
+## Verification
 
-Re-skin the existing contact form without changing its verified EmailJS identifiers or submission behavior. Preserve the verified Tawk.to embed and direct contact alternatives.
+Run:
 
-Exit check: validation, pending, success, and failure states are accessible and the live service path is tested when network access permits.
+```powershell
+npm start
+npm test
+```
 
-## Phase 7 — Responsive pass
-
-Complete mobile navigation, stack the hero to one column, collapse grids, adapt experience-card metadata, verify practical touch targets, and test narrow through wide viewports.
-
-Exit check: no horizontal overflow, clipped content, or hover-only interaction remains.
-
-## Phase 8 — Accessibility and final QA
-
-Test semantic landmarks, heading order, keyboard flows, focus management, form labels and status messages, contrast, reduced motion, remote-service failure, and content loading. Review the whole site against `design/05-accessibility.md` and `design/06-quality-bar.md`.
-
-Exit check: automated checks pass, representative screenshots are reviewed, and every applicable quality-bar item is satisfied.
+Visual acceptance is governed by `design/06-quality-bar.md`.

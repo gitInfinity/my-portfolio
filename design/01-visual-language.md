@@ -16,7 +16,7 @@ The palette is deliberately narrow:
 | Hairline border | `#E5E5E7` | One-pixel dividers, card borders, secondary controls |
 | Filled tag | `#F0F0F1` | Skill tags and the hero availability pill |
 
-The availability indicator may use one small green status dot. Do not spread that green into headings, links, cards, skill tags, or experience tags. Skills and experience remain monochrome.
+The availability indicator may use one small green status dot with a localized soft halo and pulse. Do not spread that green into headings, links, cards, skill tags, or experience tags. Skills and experience remain monochrome.
 
 ## Contrast note
 
@@ -69,4 +69,4 @@ The two tag styles are intentionally different and must not be unified.
 
 ## Prohibited treatments
 
-Do not add gradients, dark-mode styling, glassmorphism, neon color, glow, text shadow, heavy card shadows, oversized rounding, decorative particles, or stock AI imagery.
+Do not add gradients, dark-mode styling, glassmorphism, neon color, glow outside the availability indicator, text shadow, heavy card shadows, oversized rounding, decorative particles, or stock AI imagery.

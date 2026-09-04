@@ -12,7 +12,7 @@ Read `design/DESIGN.md`, the document governing the current component or section
 ## Rules
 
 - Use white backgrounds, `#111111` primary text, and the documented neutral grays.
-- Do not add dark themes, gradients, glow, emissive effects, glass surfaces, or decorative particles.
+- Do not add dark themes, gradients, glow outside the availability dot, emissive effects, glass surfaces, or decorative particles.
 - Reserve color for one truthful green availability dot.
 - Preserve filled gray skill tags and outlined white experience tags as distinct styles.
 - Cards use a hairline border with no competing prominent shadow.

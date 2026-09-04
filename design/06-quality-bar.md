@@ -7,7 +7,7 @@ Use this checklist after implementing a phase. A feature is not complete because
 ### Visual language
 
 - [ ] The page is white with high-contrast black and gray typography.
-- [ ] No gradient, glow, emissive effect, dark-mode treatment, glass surface, or decorative particle effect appears.
+- [ ] No gradient, emissive effect, dark-mode treatment, glass surface, decorative particle effect, or glow outside the availability dot appears.
 - [ ] The green accent appears only as a truthful availability-status dot.
 - [ ] Cards use a structural border and do not also use a shadow for the same job.
 - [ ] Skill tags are filled gray and experience tags are outlined white.

@@ -6,7 +6,7 @@ This directory is the source of truth for the portfolio's new light, minimal dir
 
 The intended result is clean, modern, airy, calm, professional, approachable, and corporate-editorial. Strong typography, generous whitespace, hairline borders, and restrained interaction carry the hierarchy.
 
-The interface is light-only. It does not use gradients, glow, emissive effects, dark surfaces, technical-instrument labels, or theatrical scrolling. The only accent is a small green availability dot when the availability claim is true.
+The interface is light-only. It does not use gradients, decorative glow, emissive effects, dark surfaces, technical-instrument labels, or theatrical scrolling. The only accent is a small green availability dot when the availability claim is true; that dot may use a localized pulse and soft halo.
 
 ## Documents
 

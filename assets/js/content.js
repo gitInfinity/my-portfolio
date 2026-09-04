@@ -11,6 +11,20 @@ function element(tag, className, text) {
   return node;
 }
 
+function lineIcon(paths) {
+  const wrapper = element('span', 'line-icon');
+  wrapper.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  paths.forEach((value) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', value);
+    svg.append(path);
+  });
+  wrapper.append(svg);
+  return wrapper;
+}
+
 function validExternalUrl(value) {
   try {
     const url = new URL(value, window.location.href);
@@ -30,20 +44,57 @@ async function loadSkills() {
   try {
     const skills = await fetchJSON('./skills.json');
     container.replaceChildren();
-    skills.forEach((skill, index) => {
-      const item = element('div', 'skill-item');
-      const image = element('img');
-      image.src = String(skill.icon || '');
-      image.alt = '';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.addEventListener('error', () => image.remove(), { once: true });
-      item.append(image, element('span', '', String(skill.name || 'Skill')), element('small', '', String(index + 1).padStart(2, '0')));
-      container.append(item);
+    const skillMap = new Map(
+      skills
+        .filter((skill) => skill?.name)
+        .map((skill) => [String(skill.name).toLowerCase(), String(skill.name)]),
+    );
+    const groups = [
+      {
+        title: 'AI & Orchestration',
+        names: ['langchain', 'ollama', 'langsmith'],
+        icon: ['M12 3v3m0 12v3M3 12h3m12 0h3', 'M8.5 8.5a5 5 0 1 0 7 0', 'M9 12h.01M15 12h.01'],
+      },
+      {
+        title: 'Languages & Data',
+        names: ['python', 'chromadb', 'mysql'],
+        icon: ['M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z', 'M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5', 'M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7'],
+      },
+      {
+        title: 'Developer Tools',
+        names: ['git', 'github'],
+        icon: ['M6 3v12', 'M6 7h7a3 3 0 0 1 3 3v11', 'M3 3h6v4H3z', 'M13 17h6v4h-6z'],
+      },
+    ];
+    const used = new Set();
+
+    groups.forEach((group) => {
+      const groupSkills = group.names.map((name) => skillMap.get(name)).filter(Boolean);
+      if (!groupSkills.length) return;
+      group.names.forEach((name) => { if (skillMap.has(name)) used.add(name); });
+
+      const card = element('article', 'skill-card');
+      const header = element('div', 'skill-card__header');
+      header.append(lineIcon(group.icon), element('h3', '', group.title));
+      const tags = element('div', 'skill-tags');
+      groupSkills.forEach((name) => tags.append(element('span', 'skill-tag', name)));
+      card.append(header, tags);
+      container.append(card);
     });
+
+    const ungrouped = [...skillMap].filter(([key]) => !used.has(key)).map(([, name]) => name);
+    if (ungrouped.length) {
+      const card = element('article', 'skill-card');
+      const header = element('div', 'skill-card__header');
+      header.append(lineIcon(['M12 3v18M3 12h18']), element('h3', '', 'Additional Tools'));
+      const tags = element('div', 'skill-tags');
+      ungrouped.forEach((name) => tags.append(element('span', 'skill-tag', name)));
+      card.append(header, tags);
+      container.append(card);
+    }
   } catch (error) {
     console.warn('[content] Skills unavailable:', error);
-    const message = element('p', 'loading-state', 'Capability manifest unavailable. Skills are listed on the résumé.');
+    const message = element('p', 'loading-state', 'Skills are temporarily unavailable. They are also listed on the résumé.');
     container.replaceChildren(message);
   } finally {
     container.setAttribute('aria-busy', 'false');
@@ -83,24 +134,27 @@ async function loadRepositories() {
   }
 }
 
-function makeProjectCard(project) {
+function makeProjectCard(project, index) {
   const article = element('article', 'project-card');
   const meta = element('div', 'project-card__meta');
-  meta.append(element('span', 'project-card__language', project.language || 'Repository'));
-  const title = element('h4', '', project.name || 'Untitled repository');
+  meta.append(
+    element('span', 'project-card__index', String(index + 1).padStart(2, '0')),
+    element('span', 'project-card__language', project.language || 'Public repository'),
+  );
+  const title = element('h3', '', project.name || 'Untitled repository');
   const description = element('p', 'project-card__description', project.description || 'No repository description provided.');
   const tags = element('div', 'tech-tags');
   if (project.language) tags.append(element('span', 'tech-tag', project.language));
 
   const actions = element('div', 'project-card__actions');
-  const details = element('button', 'btn project-detail-btn', 'View architecture');
+  const details = element('button', 'btn btn--secondary project-detail-btn', 'View details');
   details.type = 'button';
   details.dataset.project = project.name || '';
   details.setAttribute('aria-haspopup', 'dialog');
   actions.append(details);
 
   if (project.name?.toLowerCase() === 'medlineai') {
-    const demo = element('button', 'btn project-view-btn', 'Watch demo');
+    const demo = element('button', 'btn btn--secondary project-view-btn', 'Watch demo');
     demo.type = 'button';
     demo.dataset.video = 'assets/videos/2026-07-28%2021-29-46.mkv';
     demo.dataset.project = project.name;
@@ -110,7 +164,7 @@ function makeProjectCard(project) {
 
   const repoUrl = validExternalUrl(project.html_url);
   if (repoUrl) {
-    const repository = element('a', 'btn', 'Repository ↗');
+    const repository = element('a', 'btn btn--primary', 'Repository ↗');
     repository.href = repoUrl;
     repository.target = '_blank';
     repository.rel = 'noopener noreferrer';
@@ -124,18 +178,11 @@ function makeProjectCard(project) {
 
 function makeProjectGroup(projects) {
   const group = element('section', 'project-group');
-  const headingId = 'project-group-premium';
-  group.setAttribute('aria-labelledby', headingId);
-
-  const header = element('header', 'project-group__header');
-  const heading = element('h3', '', 'Premium projects');
-  heading.id = headingId;
-  const description = element('p', '', 'Complete end-to-end systems.');
-  header.append(heading, description);
+  group.setAttribute('aria-label', 'Selected projects');
 
   const grid = element('div', 'projects-grid projects-grid--premium');
-  projects.forEach((project) => grid.append(makeProjectCard(project)));
-  group.append(header, grid);
+  projects.forEach((project, index) => grid.append(makeProjectCard(project, index)));
+  group.append(grid);
   return group;
 }
 
@@ -286,6 +333,7 @@ function initContactForm() {
     const button = form.querySelector('button[type="submit"]');
     const original = button.innerHTML;
     button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
     button.textContent = 'Sending…';
     status.textContent = 'Sending your message…';
     status.dataset.state = 'pending';
@@ -303,6 +351,7 @@ function initContactForm() {
     } finally {
       button.disabled = false;
       button.innerHTML = original;
+      form.removeAttribute('aria-busy');
     }
   });
 }

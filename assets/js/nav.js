@@ -54,7 +54,8 @@ function initNav() {
     const target = document.querySelector(link.hash);
     if (!target) return;
     event.preventDefault();
-    closeMenu();
+    const wasOpen = menuIsOpen();
+    closeMenu({ restoreFocus: wasOpen });
     target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', link.hash);
   }));

@@ -1,6 +1,6 @@
 # Muhammad Rouhan's Portfolio
 
-Muhammad Rouhan's portfolio is being rebuilt as a clean, light, single-page site for his verified skills, projects, education, and experience.
+Muhammad Rouhan's portfolio is a clean, light, single-page site for his verified skills, projects, education, and experience.
 
 **Live:** [Visit Now](https://gitInfinity.github.io/my-portfolio/)
 
@@ -22,13 +22,13 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION
 ```text
 .
 |-- index.html                  # Semantic single-page portfolio and service scripts
-|-- 404.html                    # Custom not-found page
+|-- 404.html                    # Light minimal not-found page
 |-- skills.json                 # Verified skill data
 |-- projects.json               # Curated project order
 |-- ARCHITECTURE.md             # Static-site architecture decision
 |-- IMPLEMENTATION-PHASES.md    # Light redesign roadmap
 |-- server.cjs                  # Zero-dependency local static server
-|-- smoke-test.js               # Baseline content and interaction QA
+|-- smoke-test.js               # Responsive, interaction, and runtime QA
 |-- design/                     # Light-theme design source of truth
 |   |-- DESIGN.md
 |   |-- 01-visual-language.md
@@ -38,7 +38,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION
 |   |-- 05-accessibility.md
 |   `-- 06-quality-bar.md
 |-- assets/
-|   |-- css/404.css             # Existing 404-page styles
+|   |-- css/main.css            # Canonical light design system
 |   |-- js/content.js           # Skills, projects, dialogs, GitHub API, and EmailJS
 |   |-- js/nav.js               # Accessible navigation and section state
 |   |-- data/projects.js        # Verified local project detail
@@ -46,8 +46,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION
 |   `-- videos/                 # Project demonstrations
 `-- .codex/skills/              # Repository-specific workflow guidance
 ```
-
-`assets/css/main.css` will be recreated in Phase 1 from the new visual-language document. The implementation pause after Phase 0 is intentional.
 
 ## Running locally
 
@@ -58,7 +56,7 @@ npm start
 
 Open `http://127.0.0.1:8000`. Serving over HTTP is required for local JSON requests.
 
-Run the baseline browser checks with:
+Run the responsive browser checks with:
 
 ```bash
 npm test

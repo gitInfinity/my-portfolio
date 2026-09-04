@@ -8,6 +8,7 @@ Motion is supporting feedback, not a defining visual layer. The page uses normal
 - Cards may use a slight border or background change on hover/focus when interactive.
 - Content may use a restrained fade with a small upward translation when it first enters the viewport, but only if it improves orientation.
 - Menus and dialogs may use short opacity or position transitions that do not delay access.
+- The small availability dot may emit a restrained repeating pulse that expands and returns to its resting state.
 
 Do not use bounce, dramatic scale, long parallax, scroll hijacking, staged camera movement, continuous ambient animation, or decorative motion.
 

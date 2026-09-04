@@ -7,15 +7,15 @@ Muhammad Rouhan's portfolio is a semantic, light-mode single-page site built wit
 ## Active structure
 
 - `index.html` — semantic portfolio plus EmailJS and Tawk.to service scripts
+- `404.html` — minimal not-found page using the shared stylesheet
+- `assets/css/main.css` — canonical light design system and responsive layout
 - `assets/js/content.js` — skills/projects, dialogs, GitHub API, and EmailJS
 - `assets/js/nav.js` — accessible navigation and section state
 - `assets/data/projects.js` — verified repository-local project metadata only
 - `skills.json` and `projects.json` — source data; never replace with reference-site examples
 - `design/` — authoritative light-theme specification
 - `ARCHITECTURE.md` — current static-site architecture
-- `IMPLEMENTATION-PHASES.md` — approved phase order and current stop point
-
-`assets/css/main.css` is intentionally absent after Phase 0 and is created in Phase 1. Existing content and integrations must remain intact while markup and presentation are replaced in later phases.
+- `IMPLEMENTATION-PHASES.md` — completed implementation record and verification scope
 
 ## Commands
 
@@ -24,7 +24,7 @@ npm start
 npm test
 ```
 
-`npm start` serves the site at `http://127.0.0.1:8000`. `npm test` runs baseline browser checks for dynamic content, project ordering, dialogs, navigation, and local request errors.
+`npm start` serves the site at `http://127.0.0.1:8000`. `npm test` runs responsive browser checks for dynamic content, project ordering, dialogs, navigation, tag treatments, reduced motion, overflow, the 404 page, and local request errors.
 
 ## Conventions
 
