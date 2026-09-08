@@ -136,7 +136,7 @@ async function loadPortfolio(page) {
     console.log('404:', notFoundState);
     console.log('Errors:', allErrors.length ? allErrors.join('\n  ') : 'none');
 
-    if (desktopState.skills !== 8 || desktopState.skillGroups !== 3) failures.push('skills data or grouping');
+    if (desktopState.skills !== 12 || desktopState.skillGroups !== 3) failures.push('skills data or grouping');
     if (desktopState.projects !== expectedProjects.length) failures.push('unexpected project count');
     if (desktopState.projectOrder.join('|') !== expectedProjects.join('|')) failures.push('project priority order');
     if (desktopState.overflow > 1 || mobileState.overflow > 1 || notFoundState.overflow > 1) failures.push('horizontal overflow');

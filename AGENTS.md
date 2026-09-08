@@ -6,7 +6,7 @@ Muhammad Rouhan's portfolio is a semantic, light-mode single-page site built wit
 
 ## Active structure
 
-- `index.html` — semantic portfolio plus EmailJS and Tawk.to service scripts
+- `index.html` — semantic portfolio plus the EmailJS service script
 - `404.html` — minimal not-found page using the shared stylesheet
 - `assets/css/main.css` — canonical light design system and responsive layout
 - `assets/js/content.js` — skills/projects, dialogs, GitHub API, and EmailJS

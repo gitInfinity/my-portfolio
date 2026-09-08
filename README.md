@@ -12,7 +12,6 @@ The site uses semantic HTML, CSS, and vanilla JavaScript with no framework, bund
 - `projects.json` supplies the curated project allowlist and display order.
 - GitHub's API supplies current repository metadata when available.
 - EmailJS handles contact-form submission with the existing configuration.
-- Tawk.to provides the existing live-chat integration.
 - Playwright provides development-only browser QA.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION-PHASES.md](IMPLEMENTATION-PHASES.md) for the staged rebuild.

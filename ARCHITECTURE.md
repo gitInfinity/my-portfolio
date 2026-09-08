@@ -19,7 +19,7 @@ All essential information must remain available in the DOM. JavaScript enhances 
 
 ## Dependencies
 
-No production package dependency is required for the layout. Existing EmailJS and Tawk.to service scripts remain externally loaded with their verified configuration. Playwright stays as a development-only QA dependency.
+No production package dependency is required for the layout. EmailJS remains externally loaded with its verified configuration. Playwright stays as a development-only QA dependency.
 
 Interface icons use small inline SVGs in the markup or rendering templates, with `currentColor`, a consistent outline stroke, and accessible labels where the icon carries meaning. This avoids adding an icon-library dependency.
 

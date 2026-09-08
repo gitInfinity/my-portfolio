@@ -6,7 +6,7 @@ The light minimal redesign is implemented with semantic HTML, one shared stylesh
 
 - Removed the former rendering source, vendored runtime, dependency, import map, bootstrap code, and superseded theme stylesheets.
 - Replaced the architecture decision, design documents, repository guidance, and project-specific agent workflows.
-- Preserved verified data, personal content, images, GitHub ordering, EmailJS, and Tawk.to configuration.
+- Preserved verified data, personal content, images, GitHub ordering, and EmailJS configuration.
 
 ## Phase 1 — Visual foundation — complete
 
@@ -41,7 +41,7 @@ The light minimal redesign is implemented with semantic HTML, one shared stylesh
 ## Phase 6 — Contact — complete
 
 - Re-skinned the existing contact form and preserved its EmailJS public key, service ID, template ID, pending/success/error behavior, and direct email alternative.
-- Preserved the verified Tawk.to embed.
+- Removed the Tawk.to live-chat embed.
 - Automated QA does not submit the live form because that would send a real message.
 
 ## Phase 7 — Responsive pass — complete

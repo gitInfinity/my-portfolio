@@ -52,17 +52,17 @@ async function loadSkills() {
     const groups = [
       {
         title: 'AI & Orchestration',
-        names: ['langchain', 'ollama', 'langsmith'],
+        names: ['langchain', 'ollama', 'langsmith', 'openrouter', 'codex'],
         icon: ['M12 3v3m0 12v3M3 12h3m12 0h3', 'M8.5 8.5a5 5 0 1 0 7 0', 'M9 12h.01M15 12h.01'],
       },
       {
         title: 'Languages & Data',
-        names: ['python', 'chromadb', 'mysql'],
+        names: ['python', 'c++', 'chromadb', 'mysql'],
         icon: ['M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z', 'M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5', 'M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7'],
       },
       {
         title: 'Developer Tools',
-        names: ['git', 'github'],
+        names: ['git', 'github', 'docker'],
         icon: ['M6 3v12', 'M6 7h7a3 3 0 0 1 3 3v11', 'M3 3h6v4H3z', 'M13 17h6v4h-6z'],
       },
     ];
