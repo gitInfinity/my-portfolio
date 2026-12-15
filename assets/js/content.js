@@ -345,7 +345,7 @@ function initPageTitle() {
   document.addEventListener('visibilitychange', () => {
     const favicon = document.getElementById('favicon');
     const visible = document.visibilityState === 'visible';
-    document.title = visible ? 'Muhammad Rouhan | AI Systems Engineer' : 'Muhammad Rouhan — Portfolio';
+    document.title = visible ? 'Muhammad Rouhan | Applied AI Engineer' : 'Muhammad Rouhan — Portfolio';
     favicon?.setAttribute('href', visible ? 'assets/images/favicon.png' : 'assets/images/favhand.png');
   });
 }
