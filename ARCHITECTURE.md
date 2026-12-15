@@ -12,7 +12,8 @@ This decision supersedes the previous vanilla Three.js black-hole architecture. 
 - `assets/css/main.css` is the single live stylesheet.
 - `assets/js/content.js` renders verified skills and projects and retains the existing GitHub and EmailJS integrations.
 - `assets/js/nav.js` handles accessible navigation and section state.
-- `skills.json`, `projects.json`, and `assets/data/projects.js` remain the content sources; personal facts are not duplicated into new data stores.
+- The Notion Career Wiki is the content source for experience, education, awards, skills, and project details. `scripts/sync-career-wiki.mjs` writes them into `index.html`, `skills.json`, and `assets/data/wiki-projects.json` as plain static content, so visitors never depend on Notion.
+- `projects.json` controls project order and visibility. `assets/data/projects.js` covers projects the wiki does not describe.
 - `assets/images/` and `assets/videos/` remain static media sources.
 
 All essential information must remain available in the DOM. JavaScript enhances content loading, dialogs, navigation, and form submission but is not a substitute for meaningful structure.

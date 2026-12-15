@@ -1,0 +1,38 @@
+{
+  "MedlineAI": {
+    "architectureSummary": "Scrapes MedlinePlus pages, splits the text and stores embeddings in ChromaDB. Fetches 8 chunks per question, then keeps the top 5 after CrossEncoder re-ranking. Answers from the retrieved content only and shows source links. Uses chat history to handle follow-up questions.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "LangSmith",
+      "Ollama",
+      "ChromaDB",
+      "Docker"
+    ]
+  },
+  "FileChat": {
+    "architectureSummary": "POST /upload saves the file to disk and its metadata to SQLite. PyMuPDF extracts the text, which is split into chunks. Ollama (nomic-embed-text) creates embeddings, stored in ChromaDB. POST /ask retrieves matching chunks and sends them to an LLM through OpenRouter. The response returns the answer with its sources.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Streamlit",
+      "LangChain",
+      "LangSmith",
+      "Ollama",
+      "OpenRouter",
+      "ChromaDB",
+      "SQLite"
+    ]
+  },
+  "Hospital-Management-System": {
+    "architectureSummary": "",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "SQLAlchemy",
+      "SQLite",
+      "PostgreSQL"
+    ]
+  }
+}

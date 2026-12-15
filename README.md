@@ -8,8 +8,9 @@ Muhammad Rouhan's portfolio is a clean, light, single-page site for his verified
 
 The site uses semantic HTML, CSS, and vanilla JavaScript with no framework, bundler, or build step. Dynamic content and third-party services remain deliberately small:
 
-- `skills.json` supplies the real skill list.
-- `projects.json` supplies the curated project allowlist and display order.
+- The Notion Career Wiki supplies experience, education, awards, skills, and project details (see [Career wiki sync](#career-wiki-sync)).
+- `skills.json` holds the synced skill list, grouped by area.
+- `projects.json` sets project order (`premium`) and keeps projects off the site (`hidden`).
 - GitHub's API supplies current repository metadata when available.
 - EmailJS handles contact-form submission with the existing configuration.
 - Playwright provides development-only browser QA.
@@ -22,8 +23,10 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION
 .
 |-- index.html                  # Semantic single-page portfolio and service scripts
 |-- 404.html                    # Light minimal not-found page
-|-- skills.json                 # Verified skill data
-|-- projects.json               # Curated project order
+|-- skills.json                 # Skills by area (synced from the wiki)
+|-- projects.json               # Project order and hidden projects
+|-- scripts/                    # Career wiki sync and its tests
+|-- .github/workflows/          # Scheduled career wiki sync
 |-- ARCHITECTURE.md             # Static-site architecture decision
 |-- IMPLEMENTATION-PHASES.md    # Light redesign roadmap
 |-- server.cjs                  # Zero-dependency local static server
@@ -41,6 +44,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full decision and [IMPLEMENTATION
 |   |-- js/content.js           # Skills, projects, dialogs, GitHub API, and EmailJS
 |   |-- js/nav.js               # Accessible navigation and section state
 |   |-- data/projects.js        # Verified local project detail
+|   |-- data/wiki-projects.json # Project detail synced from the wiki
 |   |-- images/                 # Profile, education, favicon, and skill assets
 |   `-- videos/                 # Project demonstrations
 `-- .codex/skills/              # Repository-specific workflow guidance
@@ -60,6 +64,21 @@ Run the responsive browser checks with:
 ```bash
 npm test
 ```
+
+## Career wiki sync
+
+`.github/workflows/sync-career-wiki.yml` checks the Notion Career Wiki about every 15 minutes. When public content has changed, it updates the site, runs the browser checks, and pushes to `main`. It waits until the wiki has been untouched for 5 minutes so half-finished edits are not published.
+
+| Wiki database | Published |
+|---|---|
+| Experience | Position, company, location, dates, and the list under "What I did" (or the summary if there is no list) |
+| Skills | Skills with "On CV" ticked, grouped by area |
+| Milestones | Name, organisation, and dates. Education goes under Education; awards, certifications, and talks go under Awards & Milestones |
+| Python Projects | "Own project" entries with a public repository: tech stack and the list under "How it works" |
+
+The Internship Journal and milestone notes are never published. New projects are added to the end of `premium` in `projects.json`; move a name to `hidden` to take it off the site. Do not edit between the `wiki:` markers in `index.html`, because the next sync overwrites it.
+
+Setup: create a Notion internal integration with read access, share the Career Wiki page with it, and save its token as the `NOTION_TOKEN` repository secret. To sync at once, run the "Sync career wiki" workflow by hand. To sync locally, set `NOTION_TOKEN` and run `npm run sync`. Run the sync tests with `npm run test:sync`.
 
 ## Design constraints
 

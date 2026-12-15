@@ -4,6 +4,14 @@
 const GITHUB_USER = 'gitInfinity';
 const projectCache = new Map();
 
+const SKILL_ICONS = {
+  'AI Engineering': ['M12 3v3m0 12v3M3 12h3m12 0h3', 'M8.5 8.5a5 5 0 1 0 7 0', 'M9 12h.01M15 12h.01'],
+  'Backend Engineering': ['M4 4h16v6H4zM4 14h16v6H4z', 'M8 7h.01M8 17h.01'],
+  Databases: ['M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z', 'M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5', 'M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7'],
+  'Tools & Integrations': ['M6 3v12', 'M6 7h7a3 3 0 0 1 3 3v11', 'M3 3h6v4H3z', 'M13 17h6v4h-6z'],
+};
+const DEFAULT_SKILL_ICON = ['M12 3v18M3 12h18'];
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -42,56 +50,17 @@ async function loadSkills() {
   const container = document.getElementById('skillsContainer');
   if (!container) return;
   try {
-    const skills = await fetchJSON('./skills.json');
+    const groups = await fetchJSON('./skills.json');
     container.replaceChildren();
-    const skillMap = new Map(
-      skills
-        .filter((skill) => skill?.name)
-        .map((skill) => [String(skill.name).toLowerCase(), String(skill.name)]),
-    );
-    const groups = [
-      {
-        title: 'AI & Orchestration',
-        names: ['langchain', 'ollama', 'langsmith', 'openrouter', 'codex'],
-        icon: ['M12 3v3m0 12v3M3 12h3m12 0h3', 'M8.5 8.5a5 5 0 1 0 7 0', 'M9 12h.01M15 12h.01'],
-      },
-      {
-        title: 'Languages & Data',
-        names: ['python', 'c++', 'chromadb', 'mysql'],
-        icon: ['M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z', 'M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5', 'M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7'],
-      },
-      {
-        title: 'Developer Tools',
-        names: ['git', 'github', 'docker'],
-        icon: ['M6 3v12', 'M6 7h7a3 3 0 0 1 3 3v11', 'M3 3h6v4H3z', 'M13 17h6v4h-6z'],
-      },
-    ];
-    const used = new Set();
-
-    groups.forEach((group) => {
-      const groupSkills = group.names.map((name) => skillMap.get(name)).filter(Boolean);
-      if (!groupSkills.length) return;
-      group.names.forEach((name) => { if (skillMap.has(name)) used.add(name); });
-
+    groups.forEach(({ area, skills }) => {
       const card = element('article', 'skill-card');
       const header = element('div', 'skill-card__header');
-      header.append(lineIcon(group.icon), element('h3', '', group.title));
+      header.append(lineIcon(SKILL_ICONS[area] || DEFAULT_SKILL_ICON), element('h3', '', area));
       const tags = element('div', 'skill-tags');
-      groupSkills.forEach((name) => tags.append(element('span', 'skill-tag', name)));
+      skills.forEach((name) => tags.append(element('span', 'skill-tag', name)));
       card.append(header, tags);
       container.append(card);
     });
-
-    const ungrouped = [...skillMap].filter(([key]) => !used.has(key)).map(([, name]) => name);
-    if (ungrouped.length) {
-      const card = element('article', 'skill-card');
-      const header = element('div', 'skill-card__header');
-      header.append(lineIcon(['M12 3v18M3 12h18']), element('h3', '', 'Additional Tools'));
-      const tags = element('div', 'skill-tags');
-      ungrouped.forEach((name) => tags.append(element('span', 'skill-tag', name)));
-      card.append(header, tags);
-      container.append(card);
-    }
   } catch (error) {
     console.warn('[content] Skills unavailable:', error);
     const message = element('p', 'loading-state', 'Skills are temporarily unavailable. They are also listed on the résumé.');
@@ -275,6 +244,24 @@ function initVideoDialog() {
   });
 }
 
+/** Career wiki facts win over the hand-written details when both exist. */
+async function projectDetail(name) {
+  const [local, wiki] = await Promise.allSettled([
+    import('../data/projects.js'),
+    fetchJSON('./assets/data/wiki-projects.json'),
+  ]);
+  [local, wiki].forEach(({ reason }) => { if (reason) console.warn('[content] Extended project detail unavailable:', reason); });
+  const detail = local.value?.PROJECT_DETAILS?.[name] || {};
+  const fromWiki = wiki.value?.[name];
+  if (!fromWiki) return detail;
+  return {
+    ...detail,
+    architectureSummary: fromWiki.architectureSummary || detail.architectureSummary,
+    technologies: fromWiki.technologies.length ? fromWiki.technologies : detail.technologies,
+    verified: true,
+  };
+}
+
 function initProjectDialog() {
   const panel = document.getElementById('project-detail-panel');
   const closeButton = document.getElementById('detail-close');
@@ -316,9 +303,7 @@ function initProjectDialog() {
     if (!button) return;
     const name = button.dataset.project;
     const repository = projectCache.get(name) || { name };
-    let detail = {};
-    try { detail = (await import('../data/projects.js')).PROJECT_DETAILS?.[name] || {}; }
-    catch (error) { console.warn('[content] Extended project detail unavailable:', error); }
+    const detail = await projectDetail(name);
     populate({ name, repository, detail });
     dialog.open(button);
   });

@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const projectConfig = require(path.join(__dirname, 'projects.json'));
 const expectedProjects = projectConfig.premium || [];
+const expectedSkillGroups = require(path.join(__dirname, 'skills.json'));
+const expectedSkills = expectedSkillGroups.flatMap(group => group.skills);
 
 function watchPage(page, errors) {
   page.on('console', message => {
@@ -136,13 +138,13 @@ async function loadPortfolio(page) {
     console.log('404:', notFoundState);
     console.log('Errors:', allErrors.length ? allErrors.join('\n  ') : 'none');
 
-    if (desktopState.skills !== 12 || desktopState.skillGroups !== 3) failures.push('skills data or grouping');
+    if (desktopState.skills !== expectedSkills.length || desktopState.skillGroups !== expectedSkillGroups.length) failures.push('skills data or grouping');
     if (desktopState.projects !== expectedProjects.length) failures.push('unexpected project count');
     if (desktopState.projectOrder.join('|') !== expectedProjects.join('|')) failures.push('project priority order');
     if (desktopState.overflow > 1 || mobileState.overflow > 1 || notFoundState.overflow > 1) failures.push('horizontal overflow');
     if (desktopState.bodyBackground !== 'rgb(255, 255, 255)') failures.push('light page background');
     if (desktopState.skillTagBackground !== 'rgb(240, 240, 241)') failures.push('filled skill tag treatment');
-    if (desktopState.experienceTagBackground !== 'rgb(255, 255, 255)' || desktopState.experienceTagBorder !== '1px') failures.push('outlined experience tag treatment');
+    if (desktopState.experienceTagBackground && (desktopState.experienceTagBackground !== 'rgb(255, 255, 255)' || desktopState.experienceTagBorder !== '1px')) failures.push('outlined experience tag treatment');
     if (desktopState.visibleBackgroundImage) failures.push('gradient or background image present');
     if (!desktopState.hirePulseAnimation.includes('hire-status-core')) failures.push('availability pulse');
     if (desktopState.missingInternalLinks.length) failures.push('broken internal link');

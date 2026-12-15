@@ -3,5 +3,8 @@
     "MedlineAI",
     "FileChat",
     "VoiceAI-Patient-Registration"
+  ],
+  "hidden": [
+    "Hospital-Management-System"
   ]
 }

@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.cjs",
-    "test": "node smoke-test.js"
+    "test": "node smoke-test.js",
+    "test:sync": "node --test scripts/sync-career-wiki.test.mjs",
+    "sync": "node scripts/sync-career-wiki.mjs"
   },
   "repository": {
     "type": "git",

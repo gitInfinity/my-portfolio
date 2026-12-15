@@ -1,0 +1,73 @@
+name: Sync career wiki
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit synced content
+  pages: write # ask GitHub Pages to rebuild
+  actions: write # keep this schedule enabled
+
+concurrency:
+  group: sync-career-wiki
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+    steps:
+      - name: Explain missing setup
+        if: env.NOTION_TOKEN == ''
+        run: echo "::warning::Add the NOTION_TOKEN repository secret to turn on the career wiki sync."
+
+      - uses: actions/checkout@v4
+        if: env.NOTION_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.NOTION_TOKEN != ''
+        with:
+          node-version: 24
+
+      - name: Copy the wiki into the site
+        id: sync
+        if: env.NOTION_TOKEN != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Scheduled runs wait for edits to settle; manual runs go straight through.
+          SETTLE_MINUTES: ${{ github.event_name == 'schedule' && '5' || '0' }}
+        run: |
+          node scripts/sync-career-wiki.mjs
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Test the updated site
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm start &
+          curl --silent --output /dev/null --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/
+          npm test
+
+      - name: Publish
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html skills.json projects.json assets/data/wiki-projects.json
+          git commit -m "Sync content from career wiki"
+          git push
+          # Pushes made with the workflow token may not start a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      # GitHub disables schedules in public repositories after 60 quiet days.
+      - name: Keep the schedule enabled
+        if: github.event_name == 'schedule' && env.NOTION_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/sync-career-wiki.yml/enable"
