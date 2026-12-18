@@ -2,9 +2,10 @@
   "premium": [
     "MedlineAI",
     "FileChat",
-    "VoiceAI-Patient-Registration"
+    "Nexus"
   ],
   "hidden": [
-    "Hospital-Management-System"
+    "Hospital-Management-System",
+    "VoiceAI-Patient-Registration"
   ]
 }

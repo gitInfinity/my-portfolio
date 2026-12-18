@@ -67,7 +67,7 @@ npm test
 
 ## Career wiki sync
 
-`.github/workflows/sync-career-wiki.yml` checks the Notion Career Wiki about every 15 minutes. When public content has changed, it updates the site, runs the browser checks, and pushes to `main`. It waits until the wiki has been untouched for 5 minutes so half-finished edits are not published.
+`.github/workflows/sync-career-wiki.yml` checks the Notion Career Wiki on a schedule. It asks for a run every 15 minutes, but GitHub delays scheduled runs heavily: in practice they have been 3 to 14 hours apart. Run the workflow by hand when a change should go live sooner. When public content has changed, it updates the site, runs the browser checks, and pushes to `main`. It waits until the wiki has been untouched for 5 minutes so half-finished edits are not published.
 
 | Wiki database | Published |
 |---|---|

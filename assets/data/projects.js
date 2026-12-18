@@ -24,13 +24,13 @@ export const PROJECT_DETAILS = Object.freeze({
     repo: 'https://github.com/gitInfinity/FileChat',
     verified: true,
   }),
-  'VoiceAI-Patient-Registration': Object.freeze({
-    name: 'VoiceAI-Patient-Registration',
+  Nexus: Object.freeze({
+    name: 'Nexus',
     description: 'Repository metadata is loaded from GitHub when available.',
     language: null,
-    architectureSummary: 'A caller speaks with a Vapi assistant, which handles telephony, transcription, speech synthesis, interruptions, and tool selection. Authenticated tool calls reach FastAPI, where schemas validate the request and a patient service performs search, create, or update operations through SQLAlchemy. PostgreSQL stores deployed data, SQLite supports local development, and Alembic manages schema migrations.',
-    technologies: Object.freeze(['Python 3.12', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'SQLite', 'Vapi', 'Railway', 'pytest']),
-    repo: 'https://github.com/gitInfinity/VoiceAI-Patient-Registration',
+    architectureSummary: 'Uploaded research papers are processed in a FastAPI background task: PyMuPDF extracts the text, which is split into overlapping chunks, embedded with BGE-M3, and stored in Qdrant with paper, page, and section metadata. SQLite holds papers, sessions, and drafts. The retrieval pipeline passes the most relevant chunks to an Ollama-hosted model for cited question answering, cross-paper insight reports, and section drafting. React provides the interface, and finished papers export to DOCX or PDF.',
+    technologies: Object.freeze(['Python', 'FastAPI', 'React', 'Vite', 'Qdrant', 'BGE-M3', 'Ollama', 'SQLAlchemy', 'SQLite', 'PyMuPDF', 'Docker Compose']),
+    repo: 'https://github.com/gitInfinity/Nexus',
     verified: true,
   }),
 });
