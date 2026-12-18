@@ -34,5 +34,18 @@
       "SQLite",
       "PostgreSQL"
     ]
+  },
+  "Nexus": {
+    "architectureSummary": "Uploaded papers are processed in a FastAPI background task, with paper details saved in SQLite. PyMuPDF extracts the text, which is split into overlapping chunks. BGE-M3 creates embeddings, stored in Qdrant with paper, page and section details. The retrieval pipeline passes the most relevant chunks to an Ollama-hosted model for cited answers, cross-paper insight reports and section drafting. Finished papers export to DOCX or PDF.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "React",
+      "Qdrant",
+      "Ollama",
+      "SQLAlchemy",
+      "SQLite",
+      "Docker"
+    ]
   }
 }

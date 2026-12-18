@@ -3,9 +3,9 @@
     "area": "AI Engineering",
     "skills": [
       "RAG",
+      "Ollama",
       "LangChain",
       "LangSmith",
-      "Ollama",
       "RAG Evaluation",
       "Hybrid Retrieval",
       "LLM Orchestration",
@@ -24,8 +24,8 @@
     "area": "Databases",
     "skills": [
       "PostgreSQL",
-      "SQL",
       "SQLite",
+      "SQL",
       "Vector Databases (ChromaDB)",
       "Schema Design"
     ]
